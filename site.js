@@ -172,21 +172,6 @@
     const drawFrame = () => {
       context.clearRect(0, 0, width, height);
 
-      if (pointer.active) {
-        const glow = context.createRadialGradient(
-          pointer.x,
-          pointer.y,
-          0,
-          pointer.x,
-          pointer.y,
-          170,
-        );
-        glow.addColorStop(0, "rgba(241, 145, 99, 0.09)");
-        glow.addColorStop(1, "rgba(241, 145, 99, 0)");
-        context.fillStyle = glow;
-        context.fillRect(pointer.x - 170, pointer.y - 170, 340, 340);
-      }
-
       particles.forEach((particle, index) => {
         if (pointer.active) {
           const dx = particle.x - pointer.x;
@@ -269,148 +254,6 @@
     resetCanvas();
     drawFrame();
   }
-
-  const soundToggle = document.createElement("button");
-  soundToggle.className = "sound-toggle";
-  soundToggle.type = "button";
-  soundToggle.setAttribute("aria-pressed", "false");
-  soundToggle.innerHTML =
-    '<span class="sound-toggle-icon" aria-hidden="true">♪</span><span>Sound off</span>';
-  document.body.append(soundToggle);
-
-  let audioContext = null;
-  let music = null;
-  let soundEnabled = localStorage.getItem("portfolioSound") === "on";
-  const audioSessionId = `${Date.now()}-${Math.random().toString(16).slice(2)}`;
-
-  const updateSoundToggle = () => {
-    soundToggle.setAttribute("aria-pressed", String(soundEnabled));
-    soundToggle.lastElementChild.textContent = soundEnabled
-      ? "Sound on"
-      : "Sound off";
-  };
-
-  const playTone = (startFrequency, endFrequency, duration, volume) => {
-    if (!soundEnabled || !audioContext) return;
-    const now = audioContext.currentTime;
-    const oscillator = audioContext.createOscillator();
-    const gain = audioContext.createGain();
-    oscillator.type = "sine";
-    oscillator.frequency.setValueAtTime(startFrequency, now);
-    oscillator.frequency.exponentialRampToValueAtTime(
-      endFrequency,
-      now + duration,
-    );
-    gain.gain.setValueAtTime(volume, now);
-    gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
-    oscillator.connect(gain).connect(audioContext.destination);
-    oscillator.start(now);
-    oscillator.stop(now + duration);
-  };
-
-  const midiToFrequency = (note) => 440 * 2 ** ((note - 69) / 12);
-
-  const startMusic = () => {
-    if (music || !audioContext || audioContext.state !== "running") return;
-    soundToggle.dataset.audioSession = audioSessionId;
-    const master = audioContext.createGain();
-    const filter = audioContext.createBiquadFilter();
-    const delay = audioContext.createDelay(1);
-    const feedback = audioContext.createGain();
-    master.gain.value = 0.15;
-    filter.type = "lowpass";
-    filter.frequency.value = 1700;
-    filter.Q.value = 0.45;
-    delay.delayTime.value = 0.24;
-    feedback.gain.value = 0.17;
-    master.connect(filter).connect(audioContext.destination);
-    filter.connect(delay).connect(feedback).connect(delay);
-    delay.connect(audioContext.destination);
-
-    const playMusicVoice = (
-      note,
-      duration,
-      volume,
-      type = "sine",
-      delayAmount = 0,
-    ) => {
-      if (!soundEnabled || audioContext.state !== "running") return;
-      const now = audioContext.currentTime;
-      const oscillator = audioContext.createOscillator();
-      const gain = audioContext.createGain();
-      oscillator.type = type;
-      oscillator.frequency.value = midiToFrequency(note);
-      gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.exponentialRampToValueAtTime(volume, now + 0.05);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
-      oscillator.connect(gain).connect(master);
-      if (delayAmount) {
-        const delaySend = audioContext.createGain();
-        delaySend.gain.value = delayAmount;
-        gain.connect(delaySend).connect(delay);
-      }
-      oscillator.start(now);
-      oscillator.stop(now + duration + 0.05);
-    };
-
-    const progression = [
-      [60, 64, 67, 71],
-      [57, 60, 64, 67],
-      [53, 57, 60, 64],
-      [55, 59, 62, 64],
-    ];
-    let step = 0;
-    const playStep = () => {
-      const chord = progression[Math.floor(step / 4) % progression.length];
-      const chordStep = step % 4;
-      if (chordStep === 0) {
-        playMusicVoice(chord[0] - 12, 3.3, 0.032, "sine");
-        playMusicVoice(chord[2] - 12, 3.1, 0.012, "triangle");
-      }
-      playMusicVoice(chord[chordStep], 1.45, 0.07, "sine", 0.4);
-      if (chordStep === 2)
-        playMusicVoice(chord[1] + 12, 1.05, 0.018, "sine", 0.25);
-      step += 1;
-      soundToggle.dataset.musicStep = String(step);
-    };
-    playStep();
-    const timer = window.setInterval(playStep, 920);
-    music = { master, timer };
-  };
-
-  const stopMusic = () => {
-    if (!music || !audioContext) return;
-    const stoppingMusic = music;
-    music = null;
-    window.clearInterval(stoppingMusic.timer);
-    const now = audioContext.currentTime;
-    stoppingMusic.master.gain.cancelScheduledValues(now);
-    stoppingMusic.master.gain.setValueAtTime(
-      stoppingMusic.master.gain.value,
-      now,
-    );
-    stoppingMusic.master.gain.linearRampToValueAtTime(0, now + 0.3);
-    window.setTimeout(() => stoppingMusic.master.disconnect(), 380);
-  };
-
-  const ensureSound = async () => {
-    if (!audioContext)
-      audioContext = new (window.AudioContext || window.webkitAudioContext)();
-    if (audioContext.state === "suspended") await audioContext.resume();
-    if (soundEnabled) startMusic();
-  };
-
-  soundToggle.addEventListener("click", async () => {
-    soundEnabled = !soundEnabled;
-    localStorage.setItem("portfolioSound", soundEnabled ? "on" : "off");
-    updateSoundToggle();
-    if (soundEnabled) {
-      await ensureSound();
-      playTone(520, 760, 0.12, 0.025);
-    } else {
-      stopMusic();
-    }
-  });
 
   const loadScript = (source) =>
     new Promise((resolve, reject) => {
@@ -538,11 +381,9 @@
     }
   };
 
-  document.addEventListener("click", async (event) => {
-    if (event.target.closest(".sound-toggle")) return;
-    const control = event.target.closest("a, button, summary");
-    if (!control) return;
-    const link = control.closest("a[href]");
+  document.addEventListener("click", (event) => {
+    const link = event.target.closest("a[href]");
+    if (!link || event.defaultPrevented) return;
     const isRegularClick =
       event.button === 0 &&
       !event.metaKey &&
@@ -560,10 +401,6 @@
       link.target !== "_blank";
 
     if (isInternalPage && isRegularClick) event.preventDefault();
-    if (soundEnabled && !link) {
-      await ensureSound();
-      playTone(340, 230, 0.07, 0.008);
-    }
     if (isInternalPage && isRegularClick)
       navigateWithoutReload(destination.href);
   });
@@ -571,14 +408,4 @@
   window.addEventListener("popstate", () => {
     navigateWithoutReload(location.href, false);
   });
-
-  updateSoundToggle();
-  if (soundEnabled) {
-    ensureSound().catch(() => {});
-    window.addEventListener(
-      "pointerdown",
-      () => ensureSound().catch(() => {}),
-      { once: true, capture: true },
-    );
-  }
 })();

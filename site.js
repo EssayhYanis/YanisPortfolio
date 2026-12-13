@@ -381,18 +381,51 @@
     }
   };
 
+  let clickAudio;
+  let lastClickTime = -Infinity;
+
+  const playClick = async () => {
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContext) return;
+
+    try {
+      clickAudio ??= new AudioContext();
+      if (clickAudio.state !== "running") await clickAudio.resume();
+      const now = clickAudio.currentTime;
+      if (now - lastClickTime < 0.08) return;
+      lastClickTime = now;
+
+      const tone = clickAudio.createOscillator();
+      const volume = clickAudio.createGain();
+      tone.type = "sine";
+      tone.frequency.setValueAtTime(340, now);
+      tone.frequency.exponentialRampToValueAtTime(230, now + 0.07);
+      volume.gain.setValueAtTime(0.0001, now);
+      volume.gain.exponentialRampToValueAtTime(0.012, now + 0.006);
+      volume.gain.exponentialRampToValueAtTime(0.0001, now + 0.07);
+      tone.connect(volume).connect(clickAudio.destination);
+      tone.start(now);
+      tone.stop(now + 0.075);
+    } catch {
+      // The site still works if the browser cannot play the click.
+    }
+  };
+
   document.addEventListener("click", (event) => {
-    const link = event.target.closest("a[href]");
-    if (!link || event.defaultPrevented) return;
+    if (event.defaultPrevented || !(event.target instanceof Element)) return;
+    const control = event.target.closest("a[href], button:not(:disabled), summary");
+    if (!control) return;
+    const link = control.closest("a[href]");
     const isRegularClick =
       event.button === 0 &&
       !event.metaKey &&
       !event.ctrlKey &&
       !event.shiftKey &&
       !event.altKey;
-    const destination = link ? new URL(link.href, location.href) : null;
+    if (isRegularClick) void playClick();
+    if (!link) return;
+    const destination = new URL(link.href, location.href);
     const isInternalPage =
-      destination &&
       destination.origin === location.origin &&
       destination.pathname !== location.pathname &&
       (destination.pathname.endsWith(".html") ||

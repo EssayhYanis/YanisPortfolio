@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Résumé · Yanis Essayh</title>
   <style>
-    body { box-sizing: border-box; max-width: 48rem; margin: 2rem auto; padding: 0 1.5rem; color: #24232b; background: #fff; font: 1rem/1.5 system-ui, sans-serif; }
+    body { overflow-wrap: anywhere; box-sizing: border-box; max-width: 48rem; margin: 2rem auto; padding: 0 1.5rem; color: #24232b; background: #fff; font: 1rem/1.5 system-ui, sans-serif; }
     h1, h2, h3, p { margin: 0; }
     h1 { font-size: 2.4rem; }
     h2 { font-size: 1.2rem; border-bottom: 1px solid #c8c5d1; margin: 1.15rem 0 .5rem; padding-bottom: .2rem; }
     h3 { font-size: 1rem; }
-    p + p, article + article { margin-top: .55rem; }
-    ul { margin: .2rem 0 0; padding-left: 1.35rem; }
+    header p + p, article + article { margin-top: .65rem; }
+    ul { margin: .2rem 0 0; padding-inline-start: 1.35rem; }
     a { color: #43329a; }
     .role { font-weight: 600; }
     .meta { color: #53505e; }
@@ -19,47 +19,81 @@
   </style>
   <script src="translations.js?v=10" defer></script>
   <script src="translations-extra.js?v=2" defer></script>
+  <script src="translations-resume.js?v=1" defer></script>
   <script src="theme.js?v=10" defer></script>
 </head>
-<body>
+<body data-page="Résumé">
   <main>
     <header>
       <h1>Yanis Essayh</h1>
-      <p class="role">Gameplay Programming · Game QA</p>
-      <p class="meta">Ottawa, Ontario · essayhyanis@gmail.com</p>
+      <p class="role">Quality Assurance &amp; IT Support</p>
+      <p class="meta"><span>Ottawa, Ontario</span> · <a href="mailto:essayhyanis@gmail.com">essayhyanis@gmail.com</a></p>
       <p><a href="index.html">Portfolio</a> · <a href="https://www.linkedin.com/in/yanisessayh/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/EssayhYanis" target="_blank" rel="noopener">GitHub</a></p>
+      <p>Languages: French (Native), English (Advanced), Arabic (Native)</p>
     </header>
     <section>
-      <h2>Experience</h2>
+      <h2>Technical skills</h2>
+      <ul>
+        <li>Software QA: Manual testing (functional, exploratory and regression), bug reporting and documentation.</li>
+        <li>IT support: Windows troubleshooting, laptop upgrades, Wi-Fi setup and customer service.</li>
+        <li>Tools: Microsoft Office, Jira, Git, TortoiseGit, Visual Studio, Unreal Engine 5 and Unity.</li>
+        <li>AI tools: Used ChatGPT, Claude and Gemini to help troubleshoot issues and draft documentation.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Quality assurance projects</h2>
+      <article>
+        <h3>Blood &amp; Lineage · Gameplay Programmer</h3>
+        <p class="meta">September 2025 to April 2026</p>
+        <p class="meta">Algonquin College capstone · Almost a Dozen · 11-person team</p>
+        <ul>
+          <li>Built and tested a minimap, full-screen map and multiplayer ping system in Unreal Engine 5. Compared host and client views to investigate missing markers and misplaced pings.</li>
+          <li>Ran regression checks after adding pings to verify that existing markers remained visible and new pings appeared in the right place on both maps.</li>
+          <li>Created use cases and class diagrams, tracked tasks in Jira and shared code changes through Git.</li>
+        </ul>
+      </article>
       <article>
         <h3>Runtime Terror · Independent Game Testing</h3>
         <p class="meta">November 2026</p>
         <ul>
-          <li>Reproduced a skin-preview bug across multiple ships and documented steps, expected and actual behaviour, and video evidence for the developer.</li>
-          <li>Compared owned and unowned skin previews and provided usability feedback.</li>
+          <li>Found that switching between unowned ship skins briefly displayed the equipped skin. Compared owned and unowned previews across several ships to reproduce the issue.</li>
+          <li>Reported the issue to the developer with reproduction steps, expected versus actual results and a video showing the preview error.</li>
         </ul>
       </article>
       <article>
-        <h3>Blood &amp; Lineage · Gameplay Programmer and VFX</h3>
-        <p class="meta">Team capstone · September 2025 to April 2026</p>
+        <h3>Portfolio Website · Cross-Browser Testing</h3>
         <ul>
-          <li>Built and tested a minimap, full-screen map and ping system in Unreal Engine 5. Investigated marker placement and host-client behaviour.</li>
-          <li>Implemented gameplay abilities and Niagara effects. Documented feature behaviour and tracked work in Jira and Git.</li>
+          <li>Tested layout, music and sound effects in Chrome on a Windows PC and Safari on an iPhone.</li>
         </ul>
       </article>
     </section>
     <section>
-      <h2>Selected projects</h2>
-      <p><strong>Mario-inspired platformer.</strong> Designed a lava-themed Unity level with enemies, hazards, boss encounters and interactive blocks.</p>
-      <p><strong>Tower Defense.</strong> Built a C++ and OpenGL prototype with dynamic pathfinding, five enemy waves and an ImGui HUD.</p>
+      <h2>IT projects &amp; customer service</h2>
+      <article>
+        <h3>Hardware &amp; Network Troubleshooting · Personal Projects</h3>
+        <ul>
+          <li>Installed a 1 TB SSD in a Windows laptop to expand local storage.</li>
+          <li>Configured a Wi-Fi access point to extend wireless coverage to another room at home.</li>
+          <li>Investigated missed keystrokes by repeating the same inputs inside and outside a game. Confirmed that the 1 and 2 keys stopped registering while W was held down in both settings.</li>
+        </ul>
+      </article>
+      <article>
+        <h3>Crew Member · McDonald’s, Ottawa, ON</h3>
+        <p class="meta">April to June 2026</p>
+        <ul>
+          <li>Answered customer questions, resolved routine order issues and escalated more complex concerns during busy shifts.</li>
+          <li>Processed orders and payments using digital ordering and point-of-sale systems.</li>
+        </ul>
+      </article>
     </section>
     <section>
       <h2>Education</h2>
-      <p><strong>Ontario College Advanced Diploma, Game Development</strong><br>Algonquin College, Ottawa · September 2023 to April 2026</p>
-    </section>
-    <section>
-      <h2>Skills</h2>
-      <p>Manual and exploratory testing, regression checks, defect reporting, Unreal Engine 5, Unity, Niagara, C++, C#, Jira and Git.</p>
+      <article>
+        <h3>Ontario College Advanced Diploma, Game Development</h3>
+        <p class="meta">September 2023 to April 2026</p>
+        <p>Algonquin College of Applied Arts and Technology, Ottawa, ON</p>
+        <p>Coursework: C++, C#, JavaScript, TCP/IP, IPv4 addressing and client-server programming.</p>
+      </article>
     </section>
   </main>
 </body>

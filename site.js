@@ -376,39 +376,32 @@
   };
 
   let clickAudio;
-  let tapBuffer;
+  let clickBuffer;
   let lastClickTime = -Infinity;
-
-  function makeTap(context) {
-    const buffer = context.createBuffer(1, Math.ceil(context.sampleRate * 0.044), context.sampleRate);
-    const samples = buffer.getChannelData(0);
-    let grain = 0;
-    for (let i = 0; i < samples.length; i++) {
-      const time = i / context.sampleRate;
-      grain = grain * 0.82 + (Math.random() * 2 - 1) * 0.18;
-      const envelope = Math.min(time / 0.0025, 1) * Math.exp(-time / 0.006);
-      const body = Math.sin(2 * Math.PI * 255 * time) * 0.28;
-      samples[i] = (grain * 0.72 + body) * envelope * 0.15;
-    }
-    return buffer;
-  }
+  const clickUrl = new URL("assets/audio/menu-click.wav", document.currentScript.src);
+  const clickFile = fetch(clickUrl)
+    .then((response) => response.ok ? response.arrayBuffer() : null)
+    .catch(() => null);
 
   const playClick = async () => {
     const AudioContext = window.AudioContext || window.webkitAudioContext;
     if (!AudioContext) return;
 
     try {
+      const clickTime = performance.now();
+      if (clickTime - lastClickTime < 90) return;
+      lastClickTime = clickTime;
       clickAudio ??= new AudioContext();
       if (clickAudio.state !== "running") await clickAudio.resume();
-      const now = clickAudio.currentTime;
-      if (now - lastClickTime < 0.08) return;
-      lastClickTime = now;
-
-      tapBuffer ??= makeTap(clickAudio);
-      const tap = clickAudio.createBufferSource();
-      tap.buffer = tapBuffer;
-      tap.connect(clickAudio.destination);
-      tap.start(now);
+      clickBuffer ??= clickFile.then((file) => file && clickAudio.decodeAudioData(file));
+      const buffer = await clickBuffer;
+      if (!buffer || clickTime !== lastClickTime) return;
+      const click = clickAudio.createBufferSource();
+      const volume = clickAudio.createGain();
+      click.buffer = buffer;
+      volume.gain.value = 0.18;
+      click.connect(volume).connect(clickAudio.destination);
+      click.start();
     } catch {
       // The site still works if the browser cannot play the click.
     }

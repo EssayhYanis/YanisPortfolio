@@ -122,8 +122,14 @@ body[data-page="Home"] .primary:hover { background: var(--theme-name-light); }
 .studio-stack { display: flex; flex-wrap: wrap; gap: .65rem; list-style: none; margin: 0; padding: 0; }
 .studio-stack li { border: 1px solid var(--line); background: var(--panel); padding: .4rem .85rem; }
 .studio-stack li:hover { border-color: var(--accent); background: var(--theme-chip-hover); color: var(--text); }
-.home-footer { justify-content: center; text-align: center; color: var(--muted); }
-.home-footer small { font-size: .875rem; }
+.site-footer { justify-content: center; text-align: center; color: var(--muted); }
+.site-footer small { font-size: .875rem; }
+.site-footer:has(a) { display: grid; gap: .5rem 1rem; }
+@media (min-width: 520px) {
+  .site-footer:has(a) { grid-template-columns: 1fr auto 1fr; align-items: center; }
+  .site-footer:has(a) small { grid-column: 2; }
+  .site-footer a { justify-self: end; }
+}
 .studio-contact > div { background: var(--panel); border: 1px solid var(--line); padding: clamp(1.4rem, 5vw, 3rem); }
 .studio-contact p { margin-block: .6rem 1.15rem; }
 .studio-heading { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .75rem 2rem; margin-bottom: 1.15rem; }

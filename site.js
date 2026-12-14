@@ -368,6 +368,7 @@
       updateCurrentNavigation(destination);
       if (pushHistory) history.pushState({}, "", destination.href);
       await hydrateRoutedPage();
+      document.dispatchEvent(new Event("portfolio:route"));
       observeStudioSections();
       updateScrollProgress();
 

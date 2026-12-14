@@ -109,30 +109,8 @@
     });
   }
 
-  function animatePage() {
-    if (!motion.matches) return;
-    const arrivals = {
-      Home: "translateY(10px)",
-      About: "translateX(-18px)",
-      Projects: "translateY(20px)",
-      Contact: "scale(.975)",
-    };
-    const from = arrivals[document.body.dataset.page] || "none";
-    document.querySelector("main")?.animate(
-      [{ opacity: 0.45, transform: from }, { opacity: 1, transform: "none" }],
-      { duration: 340, easing: "cubic-bezier(.2,.75,.25,1)" },
-    );
-  }
-
-  document.addEventListener("DOMContentLoaded", () => {
-    applyLanguage();
-    if (document.body.dataset.page !== "Home") animatePage();
-  }, { once: true });
-
-  document.addEventListener("portfolio:route", () => {
-    applyLanguage();
-    animatePage();
-  });
+  document.addEventListener("DOMContentLoaded", applyLanguage, { once: true });
+  document.addEventListener("portfolio:route", applyLanguage);
 
   for (const option of options) {
     option.addEventListener("click", () => {

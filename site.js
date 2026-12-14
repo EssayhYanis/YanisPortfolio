@@ -347,7 +347,17 @@
       const nextMain = nextDocument.querySelector("main");
       if (!nextMain) throw new Error("Navigation target has no main content");
 
-      document.querySelector("main").replaceWith(nextMain);
+      const currentMain = document.querySelector("main");
+      if (motionAllowed.matches && currentMain.animate && document.body.dataset.page !== nextDocument.body.dataset.page) {
+        const exit = currentMain.animate(
+          [{ opacity: 1 }, { opacity: 0.35 }],
+          { duration: 105, easing: "ease-in", fill: "forwards" },
+        );
+        await exit.finished;
+      }
+      currentMain.replaceWith(nextMain);
+      const nextFooter = nextDocument.querySelector("footer");
+      if (nextFooter) document.querySelector("footer")?.replaceWith(nextFooter);
       document.body.dataset.page = nextDocument.body.dataset.page || "";
       document.title = nextDocument.title;
       const nextDescription = nextDocument.querySelector(
@@ -358,16 +368,17 @@
           nextDescription;
       updateCurrentNavigation(destination);
       if (pushHistory) history.pushState({}, "", destination.href);
+      if (!destination.hash) window.scrollTo({ top: 0, left: 0, behavior: "instant" });
       await hydrateRoutedPage();
       document.dispatchEvent(new Event("portfolio:route"));
       observeStudioSections();
-      updateScrollProgress();
 
       const target = destination.hash
         ? document.getElementById(decodeURIComponent(destination.hash.slice(1)))
         : null;
-      if (target) target.scrollIntoView();
-      else window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+      if (target) target.scrollIntoView({ behavior: "instant" });
+      else if (destination.hash) window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+      updateScrollProgress();
     } catch {
       location.assign(destination.href);
     } finally {

@@ -159,9 +159,17 @@ body[data-page="Home"] .studio-progress { display: block; }
 @media (prefers-reduced-motion: no-preference) {
   .studio-stack li { transition: scale .18s ease, background-color .18s ease, border-color .18s ease; }
   .studio-stack li:hover { scale: 1.06; }
-  .studio-intro > *, .studio-arrived { animation: studio-rise .55s cubic-bezier(.2, .75, .25, 1) both; }
-  .studio-intro h1 { animation-delay: .10s; }
+  .studio-intro > *,
+  .page-intro > *,
+  .projects-page > .section-heading > *,
+  .projects-page > .work-jumps,
+  .studio-arrived { animation: studio-rise .55s cubic-bezier(.2, .75, .25, 1) both; }
+  .studio-intro h1,
+  .page-intro h1 { animation-delay: .10s; }
+  .page-intro > :last-child,
+  .projects-page > .section-heading > p,
   .studio-intro p:not(.studio-role) { animation-delay: .18s; }
+  .projects-page > .work-jumps,
   .studio-intro .actions { animation-delay: .26s; }
   .studio-tile:nth-child(even).studio-arrived { animation-delay: .08s; }
   .studio-tile { transition: translate .22s ease, border-color .22s ease, box-shadow .22s ease; }

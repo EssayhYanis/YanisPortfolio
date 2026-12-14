@@ -17,7 +17,9 @@ body[data-page="Home"] {
   font-family: Outfit, "Segoe UI", sans-serif;
 }
 
-body[data-page="Home"] { background: var(--bg); }
+body[data-page="Home"] {
+  background: radial-gradient(ellipse at 85% 72%, #241a43 0%, transparent 36%), var(--bg);
+}
 body[data-page="Home"] .ambient-canvas { display: none; }
 body > .header {
   width: 100%;
@@ -42,7 +44,9 @@ body[data-page="Home"] .primary:hover { background: #dbceff; }
   padding: clamp(2rem, 7vh, 4.5rem) max(20px, calc((100% - var(--max)) / 2)) 1.5rem;
   position: relative;
   isolation: isolate;
-  background: linear-gradient(130deg, #252057 12%, #302374 61%, #3b287b);
+  background:
+    radial-gradient(ellipse at 92% 96%, #703bc2 0%, transparent 55%),
+    linear-gradient(148deg, #16113e 4%, #2d226c 51%, #4c2c98 100%);
 }
 .studio-hero::before {
   content: "";
@@ -56,6 +60,14 @@ body[data-page="Home"] .primary:hover { background: #dbceff; }
 }
 .studio-intro h1 { font-size: clamp(2.75rem, 11vw, 11.5rem); font-weight: 900; line-height: .97; letter-spacing: -.055em; margin: .7rem 0 1.1rem; }
 .studio-intro h1 span { color: var(--accent); }
+.studio-intro h1 span {
+  background: linear-gradient(105deg, #e2d5ff, #b99af6);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+@media (forced-colors: active) {
+  .studio-intro h1 span { -webkit-text-fill-color: currentColor; }
+}
 .studio-intro .button { border-radius: 2rem; }
 .studio-intro > p { max-width: 37ch; font-size: clamp(1rem, 1.5vw, 1.25rem); }
 .studio-role { color: var(--accent); margin-bottom: 0; }
@@ -67,7 +79,7 @@ body[data-page="Home"] .primary:hover { background: #dbceff; }
   padding: .75rem;
   border: 1px solid var(--line);
   border-radius: .8rem;
-  background: var(--panel);
+  background: linear-gradient(155deg, #28203f, var(--panel) 68%);
 }
 .tile-image { display: block; overflow: hidden; border-radius: .4rem; background: var(--bg); }
 .tile-image img {

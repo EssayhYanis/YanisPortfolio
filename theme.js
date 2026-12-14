@@ -115,7 +115,9 @@
   for (const option of options) {
     option.addEventListener("click", () => {
       const theme = option.dataset.palette;
+      if (theme === document.body.dataset.theme) return;
       applyTheme(theme);
+      document.dispatchEvent(new Event("portfolio:palette-change"));
       try {
         localStorage.setItem(key, theme);
       } catch {

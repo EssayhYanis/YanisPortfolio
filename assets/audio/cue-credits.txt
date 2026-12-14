@@ -1,0 +1,8 @@
+palette-confirm.ogg: confirmation_001.ogg from Kenney Interface Sounds
+https://kenney.nl/assets/interface-sounds
+
+media-click.wav: mouseclick1 from Kenney UI Audio
+https://kenney.nl/assets/ui-audio
+
+Both sounds are provided under CC0 1.0 Universal.
+https://creativecommons.org/publicdomain/zero/1.0/

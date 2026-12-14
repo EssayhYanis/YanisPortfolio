@@ -387,14 +387,21 @@
   };
 
   let clickAudio;
-  let clickBuffer;
+  let activeCue;
   let lastClickTime = -Infinity;
-  const clickUrl = new URL("assets/audio/menu-click.wav", document.currentScript.src);
-  const clickFile = fetch(clickUrl)
-    .then((response) => response.ok ? response.arrayBuffer() : null)
-    .catch(() => null);
+  const audioDirectory = new URL("assets/audio/", document.currentScript.src);
+  const cues = {
+    navigation: { file: "menu-click.wav", volume: 0.18 },
+    palette: { file: "palette-confirm.ogg", volume: 0.10 },
+    media: { file: "media-click.wav", volume: 0.14 },
+  };
+  for (const cue of Object.values(cues)) {
+    cue.bytes = fetch(new URL(cue.file, audioDirectory))
+      .then((response) => response.ok ? response.arrayBuffer() : null)
+      .catch(() => null);
+  }
 
-  const playClick = async () => {
+  const playCue = async (cue) => {
     const AudioContext = window.AudioContext || window.webkitAudioContext;
     if (!AudioContext) return;
 
@@ -404,19 +411,26 @@
       lastClickTime = clickTime;
       clickAudio ??= new AudioContext();
       if (clickAudio.state !== "running") await clickAudio.resume();
-      clickBuffer ??= clickFile.then((file) => file && clickAudio.decodeAudioData(file));
-      const buffer = await clickBuffer;
+      cue.buffer ??= cue.bytes.then((file) => file && clickAudio.decodeAudioData(file));
+      const buffer = await cue.buffer;
       if (!buffer || clickTime !== lastClickTime) return;
       const click = clickAudio.createBufferSource();
       const volume = clickAudio.createGain();
       click.buffer = buffer;
-      volume.gain.value = 0.18;
+      volume.gain.value = cue.volume;
       click.connect(volume).connect(clickAudio.destination);
+      activeCue?.stop();
+      activeCue = click;
+      click.onended = () => {
+        if (activeCue === click) activeCue = null;
+      };
       click.start();
     } catch {
       // The site still works if the browser cannot play the click.
     }
   };
+
+  document.addEventListener("portfolio:palette-change", () => void playCue(cues.palette));
 
   document.addEventListener("click", (event) => {
     if (event.defaultPrevented || !(event.target instanceof Element)) return;
@@ -429,7 +443,10 @@
       !event.ctrlKey &&
       !event.shiftKey &&
       !event.altKey;
-    if (isRegularClick) void playClick();
+    if (isRegularClick && !control.matches("[data-palette]")) {
+      const opensMedia = control.matches(".project-image, .media-frame a, a[href*='#media-']");
+      void playCue(opensMedia ? cues.media : cues.navigation);
+    }
     if (!link) return;
     const destination = new URL(link.href, location.href);
     const isInternalPage =

@@ -14,16 +14,6 @@
 
 window.COLLEGE_MEDIA = [
   {
-    title: "Blood & Lineage",
-    course: "Capstone I & II",
-    type: "image",
-    src: "assets/college-work/blood-and-lineage-header.jpg",
-    alt: "Blood & Lineage title art with the four playable demigod classes",
-    description:
-      "The 11-person team capstone I contributed to through gameplay programming, map interfaces, ability work, and VFX.",
-    year: "2025–2026",
-  },
-  {
     title: "Blood & Lineage - gameplay",
     course: "Capstone I & II",
     type: "image",

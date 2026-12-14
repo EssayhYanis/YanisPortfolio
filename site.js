@@ -80,13 +80,16 @@
     };
     const sendButton = form.querySelector('button[type="submit"]');
     const status = form.querySelector("[role=status]");
+    const showStatus = (text) => {
+      status.dataset.contactStatus = text;
+      status.textContent = window.translatePortfolioText?.(text) || text;
+    };
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
       if (sendButton.disabled) return;
-      const french = document.documentElement.lang === "fr";
       const fields = new FormData(form);
       sendButton.disabled = true;
-      status.textContent = french ? "Envoi en cours…" : "Sending…";
+      showStatus("Sending…");
       try {
         const response = await fetch(form.action, {
           method: "POST",
@@ -98,23 +101,20 @@
           throw new Error("Message delivery was not confirmed.");
         }
         form.reset();
-        status.textContent = french ? "Message envoyé." : "Message sent.";
+        showStatus("Message sent.");
       } catch {
-        status.textContent = french
-          ? "L’envoi n’a pas été confirmé. Réessayez ou copiez votre message."
-          : "Delivery couldn’t be confirmed. Try again or copy your message.";
+        showStatus("Delivery couldn’t be confirmed. Try again or copy your message.");
       } finally {
         sendButton.disabled = false;
       }
     });
     form.querySelector("[data-copy-message]").addEventListener("click", async () => {
       if (!form.reportValidity()) return;
-      const french = document.documentElement.lang === "fr";
       try {
         await navigator.clipboard.writeText(message());
-        status.textContent = french ? "Message copié." : "Message copied.";
+        showStatus("Message copied.");
       } catch {
-        status.textContent = french ? "Copiez le texte manuellement." : "Copy the text manually.";
+        showStatus("Copy the text manually.");
       }
     });
   }
@@ -324,7 +324,7 @@
   const prepareProjectGallery = async () => {
     if (!document.querySelector("#college-media-grid")) return;
     if (!Array.isArray(window.COLLEGE_MEDIA))
-      await loadScript("project-media.js?v=20261214");
+      await loadScript("project-media.js?v=20261214-2");
     if (typeof window.renderCollegeGallery !== "function")
       await loadScript("project-gallery.js?v=20261214-2");
     window.renderCollegeGallery?.();

@@ -223,4 +223,9 @@ Send message|Envoyer le message
 Game projects & media|Projets de jeu et médias
 Game projects & media.|Projets de jeu et médias.
 Copy message|Copier le message
+Sending…|Envoi en cours…
+Message sent.|Message envoyé.
+Delivery couldn’t be confirmed. Try again or copy your message.|L’envoi n’a pas été confirmé. Réessayez ou copiez votre message.
+Message copied.|Message copié.
+Copy the text manually.|Copiez le texte manuellement.
 `.trim().split("\n").map((entry) => entry.split("|")));

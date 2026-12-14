@@ -485,6 +485,15 @@ body[data-page="Contact"] .contact-intro h1 {
   margin-bottom: 1rem;
 }
 .feature-title .project-image { margin-block: 1rem 0; }
+.feature-title .project-image img { aspect-ratio: auto; }
+html[dir="rtl"] :is(.header, .studio-intro, .page-intro, .projects-page, .contact-page, .contact-form-panel, .preferences-panel) {
+  text-align: start;
+}
+html[dir="rtl"] :is(.feature-title h3, .brand, code, .contact-form-panel input[type="email"]) {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+html[dir="rtl"] .feature-title h3 { text-align: right; }
 .project-image img {
   display: block;
   width: 100%;

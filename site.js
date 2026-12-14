@@ -490,7 +490,8 @@
     const sections = document.querySelectorAll(
       ".studio-heading, .studio-stack, .studio-tile, .studio-contact > div, " +
       ".projects-page .feature-title, .projects-page .feature-body, " +
-      ".projects-page .project-card, .projects-page .media-card, .contact-page .contact-message",
+      ".projects-page .project-card, .projects-page .media-card, " +
+      ".story-layout > *, .contact-page > *",
     );
     for (const section of sections) {
       if (!section.classList.contains("studio-arrived")) studioObserver.observe(section);

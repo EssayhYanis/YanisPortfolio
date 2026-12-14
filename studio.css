@@ -160,17 +160,35 @@ body[data-page="Home"] .studio-progress { display: block; }
   .studio-stack li { transition: scale .18s ease, background-color .18s ease, border-color .18s ease; }
   .studio-stack li:hover { scale: 1.06; }
   .studio-intro > *,
+  .studio-arrived { animation: studio-rise .55s cubic-bezier(.2, .75, .25, 1) both; }
+  .studio-intro h1 { animation-delay: .10s; }
+  .studio-intro p:not(.studio-role) { animation-delay: .18s; }
+  .studio-intro .actions { animation-delay: .26s; }
+
   .page-intro > *,
   .projects-page > .section-heading > *,
-  .projects-page > .work-jumps,
-  .studio-arrived { animation: studio-rise .55s cubic-bezier(.2, .75, .25, 1) both; }
-  .studio-intro h1,
-  .page-intro h1 { animation-delay: .10s; }
+  .projects-page > .work-jumps {
+    animation: intro-slide .68s cubic-bezier(.18, .72, .28, 1) both;
+  }
+  .page-intro h1,
+  .projects-page > .section-heading > div { animation-delay: .08s; }
   .page-intro > :last-child,
-  .projects-page > .section-heading > p,
-  .studio-intro p:not(.studio-role) { animation-delay: .18s; }
-  .projects-page > .work-jumps,
-  .studio-intro .actions { animation-delay: .26s; }
+  .projects-page > .section-heading > p { animation-delay: .17s; }
+  .projects-page > .work-jumps { animation-delay: .24s; }
+
+  :is(.story-layout, .contact-page, .projects-page > .feature) > .studio-arrived {
+    --column-offset: -28px;
+    animation: column-slide .72s cubic-bezier(.18, .72, .28, 1) .12s both;
+  }
+  :is(.story-layout, .contact-page, .projects-page > .feature) > .studio-arrived:nth-child(2) {
+    --column-offset: 28px;
+    animation-delay: .22s;
+  }
+  @media (max-width: 700px) {
+    :is(.story-layout, .contact-page, .projects-page > .feature) > .studio-arrived:nth-child(n) {
+      --column-offset: 0px;
+    }
+  }
   .studio-tile:nth-child(even).studio-arrived { animation-delay: .08s; }
   .studio-tile { transition: translate .22s ease, border-color .22s ease, box-shadow .22s ease; }
   .tile-image img { transition: scale .35s ease, filter .22s ease; }
@@ -180,6 +198,14 @@ body[data-page="Home"] .studio-progress { display: block; }
   @keyframes studio-rise {
     from { opacity: .25; transform: translateY(16px); }
     to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes intro-slide {
+    from { opacity: .25; translate: 0 32px; }
+    to { opacity: 1; translate: 0 0; }
+  }
+  @keyframes column-slide {
+    from { opacity: .3; translate: var(--column-offset) 24px; }
+    to { opacity: 1; translate: 0 0; }
   }
   @keyframes studio-nudge {
     0%, 70%, 100% { translate: 0 0; }

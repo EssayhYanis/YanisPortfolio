@@ -3,6 +3,7 @@
 
   window.renderCollegeGallery = () => {
     const gallery = document.querySelector("#college-media-grid");
+    const featured = document.querySelector("#featured-game-grid");
     const emptyState = document.querySelector("#college-media-empty");
     const items = Array.isArray(window.COLLEGE_MEDIA)
       ? window.COLLEGE_MEDIA
@@ -18,17 +19,23 @@
         ? value
         : null;
 
-    const cards = items.flatMap((item) => {
+    const cards = [];
+    const featuredCards = [];
+    for (const item of items) {
       const source = safeAsset(item.src);
       if (!source || !item.title || !["image", "video"].includes(item.type)) {
-        return [];
+        continue;
       }
 
       const card = document.createElement("article");
       card.className = "media-card";
-      if (item.title === "Survivors") card.id = "media-survivors";
-      if (item.src === "assets/college-work/videos/mario-platformer.mp4") card.id = "media-mario-platformer";
-      if (item.src === "assets/college-work/videos/tower-defense.mp4") card.id = "media-tower-defense";
+      if (item.id) card.id = item.id;
+      if (item.previousId) {
+        const previousAnchor = document.createElement("span");
+        previousAnchor.id = item.previousId;
+        previousAnchor.className = "project-anchor";
+        card.append(previousAnchor);
+      }
 
       const frame = document.createElement("div");
       frame.className = "media-frame";
@@ -72,12 +79,11 @@
       }
 
       card.append(frame, copy);
-      return [card];
-    });
-
-    if (!cards.length) return;
+      (featured && item.id ? featuredCards : cards).push(card);
+    }
 
     gallery.replaceChildren(...cards);
+    featured?.replaceChildren(...featuredCards);
     emptyState?.remove();
   };
 

@@ -96,12 +96,6 @@ Niagara effects & materials|Effets Niagara et matériaux
 Created effects for several abilities, including War Banner, the Rage of the Gods aura, and Arrow VFX reused in Multi-Shot.|J’ai créé les effets de plusieurs capacités, dont War Banner, l’aura de Rage of the Gods et l’effet de flèche réutilisé dans Multi-Shot.
 Project documentation|Documentation du projet
 Worked on the MDD for the previous semester’s release and contributed to the Release 4 GDD.|J’ai travaillé sur le MDD de la version du semestre précédent et contribué au GDD de la version 4.
-Collaboration & implementation changes|Collaboration et modifications apportées
-I created the initial networking for the minimap and pings; another programmer later refined it in C++. My credit is for the initial implementation.|J’ai créé la première version réseau de la minicarte et des marqueurs. Une autre personne l’a ensuite peaufinée en C++. Ma contribution porte sur la version initiale.
-Another programmer later reworked the player map UI, and a teammate reworked Piercing Arrow after my initial implementation. My Tank Charge VFX was later replaced by another team member’s effect. Colored pings and pinging directly on the map were attempted, then scrapped due to time constraints.|Une autre personne a retravaillé l’interface du joueur sur la carte et un membre de l’équipe a repris Piercing Arrow après ma version initiale. Mon effet de Tank Charge a été remplacé par celui d’un autre membre. Les marqueurs colorés et le placement direct sur la carte ont été testés puis abandonnés faute de temps.
-VFX contribution details|Détail des contributions aux effets visuels
-My VFX work included War Banner, the Rage of the Gods aura, Arrow, Impunity, Moonbeam, Nature’s Blessing, Mirror of Desire, Kiss of Life, and Tank Charge, using Niagara systems and materials.|Avec les systèmes et matériaux Niagara, j’ai créé les effets de War Banner, de l’aura de Rage of the Gods, d’Arrow, d’Impunity, de Moonbeam, de Nature’s Blessing, de Mirror of Desire, de Kiss of Life et de Tank Charge.
-Tank Charge’s effect was later replaced. My separate Multi-Shot effect was not used; my Arrow VFX was reused instead. My ability programming contributions are listed above.|L’effet de Tank Charge a été remplacé. Mon effet distinct pour Multi-Shot n’a pas été utilisé : l’effet d’Arrow a été réutilisé. Mes contributions à la programmation des capacités sont indiquées plus haut.
 Selected coursework & technical work|Travaux de cours et projets techniques
 Algonquin College|Collège Algonquin
 Unity / Sep 2024–Jan 2025|Unity / sept. 2024 à janv. 2025
@@ -189,7 +183,6 @@ Programming coursework|Travaux de programmation
 Blood & Lineage - gameplay|Blood & Lineage - en jeu
 Blood & Lineage - forge|Blood & Lineage - la forge
 The 11-person team capstone I contributed to through gameplay programming, map interfaces, ability work, and VFX.|Projet de fin d’études réalisé en équipe de 11 personnes. J’ai contribué à la programmation du jeu, aux interfaces de carte, aux capacités et aux effets visuels.
-An official release screenshot showing the game’s minimap and HUD. I designed and implemented the original minimap, full map, ping system, and map UI before later team refinements.|Capture officielle de la version publiée montrant la minicarte et l’interface. J’ai conçu et réalisé les premières versions de la minicarte, de la carte plein écran, des marqueurs et de leur interface avant les ajustements de l’équipe.
 An official release screenshot from the team project. My individual capstone contributions are documented in the featured project section above.|Capture officielle de la version publiée du projet d’équipe. Mes contributions individuelles sont détaillées dans la présentation du projet ci-dessus.
 A lava-themed Unity level with more than ten enemy and hazard types, boss encounters, toggleable coins, breakable blocks, hidden item boxes, and power-ups.|Un niveau Unity sur le thème de la lave avec plus de dix types d’ennemis et de dangers, des combats de boss, des pièces activables, des blocs destructibles, des boîtes cachées et des bonus.
 A C++ tower defense prototype with pathfinding, tower and wall placement, escalating waves, three enemy types, a sell mechanic, and an ImGui HUD.|Un prototype de défense de tours en C++ avec recherche de chemin, placement de tours et de murs, vagues progressives, trois types d’ennemis, un système de vente et une interface ImGui.
@@ -208,4 +201,24 @@ Blood & Lineage gameplay showing the minimap and HUD|Blood & Lineage en jeu : mi
 The Unity platformer’s lava fortress|La forteresse de lave du jeu de plateforme Unity
 Tower Defense level and HUD|Niveau et interface de Tower Defense
 Top-down Survivors gameplay|Survivors en jeu, en vue de dessus
+Game projects|Projets de jeu
+Game QA|Assurance qualité de jeux
+Coursework & technical labs|Cours et laboratoires techniques
+Map networking & ability work|Réseau de la carte et développement de capacités
+I built the initial networked minimap and ping system, created player and enemy markers, and implemented the first version of Piercing Arrow.|J’ai développé la première version en réseau de la minicarte et du système de marqueurs, créé les marqueurs de joueurs et d’ennemis et programmé la première version de Piercing Arrow.
+Niagara VFX highlights|Effets visuels Niagara
+I built Niagara effects and materials for abilities including War Banner, Rage of the Gods, Impunity, Moonbeam, and Kiss of Life. The team reused my Arrow VFX for Multi-Shot.|J’ai créé des effets et matériaux Niagara pour War Banner, Rage of the Gods, Impunity, Moonbeam et Kiss of Life. L’équipe a réutilisé mon effet Arrow pour Multi-Shot.
+An official release screenshot showing the game’s minimap and HUD. I built the original minimap, full map, pings, and map UI.|Capture officielle de la minicarte et de l’interface. J’ai développé les premières versions de la minicarte, de la carte plein écran, des marqueurs et de l’interface.
+Independent game testing|Tests de jeu indépendants
+I tested ship customization in SLIMYSOLOS’s roguelite and found that unowned skins briefly showed the equipped skin. I reproduced the issue across ships and sent the developer steps, expected and actual results, and video evidence.|J’ai testé la personnalisation des vaisseaux dans le roguelite de SLIMYSOLOS. L’aperçu d’une apparence non acquise affichait brièvement l’apparence équipée. J’ai reproduit le problème sur plusieurs vaisseaux et transmis les étapes, les résultats attendus et observés ainsi qu’une vidéo au développeur.
+I designed and built a lava-themed Unity level with 10+ enemy and hazard types, including Dry Bones and Thwomps. I implemented boss encounters, toggleable coins, breakable blocks, hidden item boxes, and power-ups.|J’ai conçu et réalisé un niveau de lave dans Unity avec plus de dix types d’ennemis et de dangers, dont Dry Bones et les Thwomps. J’ai programmé des combats de boss, des pièces activables, des blocs destructibles, des boîtes cachées et des bonus.
+I built a top-down C++ and OpenGL tower defense prototype with five waves, three enemy types, and an ImGui HUD. Placing or selling towers and walls recalculates enemy paths.|J’ai développé un prototype de défense de tours en C++ et OpenGL avec cinq vagues, trois types d’ennemis et une interface ImGui. Le placement ou la vente de tours et de murs recalcule les trajets des ennemis.
+A top-down survival prototype built in C++ and OpenGL, with player movement, enemy waves, projectiles, and pickups.|Prototype de survie en vue de dessus réalisé en C++ et OpenGL, avec déplacements, vagues d’ennemis, projectiles et objets à ramasser.
+I’m open to roles in gameplay programming, VFX, and game QA. Use the form below to get in touch about a role or project.|Je suis disponible pour des postes en programmation de jeu, effets visuels et assurance qualité. Utilisez le formulaire ci-dessous pour me parler d’un poste ou d’un projet.
+Write me a message|Écrivez-moi
+Open a draft in Gmail or copy your message to send from any webmail service.|Ouvrez un brouillon dans Gmail ou copiez votre message pour l’envoyer depuis la messagerie Web de votre choix.
+Enable JavaScript to prepare a message here, or use the email address above.|Activez JavaScript pour préparer un message ici, ou utilisez l’adresse courriel ci-dessus.
+Name|Nom
+Open in Gmail|Ouvrir dans Gmail
+Copy message|Copier le message
 `.trim().split("\n").map((entry) => entry.split("|")));

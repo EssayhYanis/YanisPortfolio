@@ -43,14 +43,6 @@
   };
   const contacts = document.querySelector("#contact-links");
   const links = [];
-  if (
-    typeof profile.email === "string" &&
-    /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(profile.email)
-  )
-    links.push([
-      "Email",
-      `mailto:${encodeURIComponent(profile.email).replace("%40", "@")}`,
-    ]);
   for (const [key, label] of [
     ["resume", "Résumé"],
     ["github", "GitHub"],
@@ -59,13 +51,58 @@
     ["itch", "itch.io"],
   ]) {
     const href = safeLink(profile[key], key === "resume");
-    if (href) links.push([label, href]);
+    if (href) links.push([label, href, key]);
   }
-  if (contacts && links.length) {
-    contacts.replaceChildren(
-      ...links.map(([label, href]) => makeLink(label, href)),
-    );
+  function renderContacts(container) {
+    if (!container || !links.length) return;
+    container.replaceChildren(...links.map(([label, href, key]) => {
+      const link = makeLink(label, href);
+      if (key === "resume") {
+        link.className = "resume-link";
+        link.target = "_blank";
+        link.rel = "noopener";
+      }
+      return link;
+    }));
   }
+  renderContacts(contacts);
+
+  function prepareContactForm() {
+    const form = document.querySelector("#contact-form");
+    if (!form) return;
+    form.hidden = false;
+    const message = () => {
+      const fields = new FormData(form);
+      const name = fields.get("name").trim();
+      const email = fields.get("email").trim();
+      const body = fields.get("message").trim();
+      return `${body}\n\n${name}\n${email}`;
+    };
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const draft = new URL("https://mail.google.com/mail/");
+      draft.search = new URLSearchParams({
+        view: "cm",
+        fs: "1",
+        to: profile.email || "essayhyanis@gmail.com",
+        su: "Portfolio inquiry",
+        body: message(),
+      });
+      window.open(draft.href, "_blank", "noopener");
+    });
+    form.querySelector("[data-copy-message]").addEventListener("click", async () => {
+      if (!form.reportValidity()) return;
+      const status = form.querySelector("[role=status]");
+      const french = document.documentElement.lang === "fr";
+      try {
+        await navigator.clipboard.writeText(message());
+        status.textContent = french ? "Message copié." : "Message copied.";
+      } catch {
+        status.textContent = french ? "Copiez le texte manuellement." : "Copy the text manually.";
+      }
+    });
+  }
+  prepareContactForm();
   const capstone = profile.capstone || {};
   function renderCapstoneLinks() {
     const projectLinks = document.querySelector("#capstone-links");
@@ -271,9 +308,9 @@
   const prepareProjectGallery = async () => {
     if (!document.querySelector("#college-media-grid")) return;
     if (!Array.isArray(window.COLLEGE_MEDIA))
-      await loadScript("project-media.js?v=20261012-2");
+      await loadScript("project-media.js?v=20261214");
     if (typeof window.renderCollegeGallery !== "function")
-      await loadScript("project-gallery.js?v=20261213-2");
+      await loadScript("project-gallery.js?v=20261214");
     window.renderCollegeGallery?.();
   };
 
@@ -282,11 +319,8 @@
       node.textContent = profile.name?.trim() || "Yanis Essayh";
     });
 
-    const routedContacts = document.querySelector("#contact-links");
-    if (routedContacts && links.length)
-      routedContacts.replaceChildren(
-        ...links.map(([label, href]) => makeLink(label, href)),
-      );
+    renderContacts(document.querySelector("#contact-links"));
+    prepareContactForm();
 
     renderCapstoneLinks();
 

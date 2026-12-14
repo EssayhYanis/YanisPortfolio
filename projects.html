@@ -16,13 +16,13 @@
     />
     <link rel="stylesheet" href="styles.css?v=20261213" />
     <link rel="stylesheet" href="studio.css?v=12" />
-    <link rel="stylesheet" href="theme.css?v=12" />
-    <script src="translations.js?v=7" defer></script>
+    <link rel="stylesheet" href="theme.css?v=13" />
+    <script src="translations.js?v=8" defer></script>
     <script src="theme.js?v=8" defer></script>
-    <script src="profile.js" defer></script>
-    <script src="site.js?v=20261214-1" defer></script>
-    <script src="project-media.js?v=20261012-2" defer></script>
-    <script src="project-gallery.js?v=20261213-2" defer></script>
+    <script src="profile.js?v=2" defer></script>
+    <script src="site.js?v=20261214-2" defer></script>
+    <script src="project-media.js?v=20261214" defer></script>
+    <script src="project-gallery.js?v=20261214" defer></script>
   </head>
   <body data-page="Projects" id="top">
     <a class="skip" href="#main">Skip to content</a>
@@ -58,6 +58,8 @@
         </div>
         <nav class="work-jumps" aria-label="Project sections">
           <a href="#blood-and-lineage">Blood &amp; Lineage</a>
+          <a href="#game-projects">Game projects</a>
+          <a href="#runtime-terror">Game QA</a>
           <a href="#coursework">Coursework</a>
           <a href="#college-media">Media archive</a>
         </nav>
@@ -143,41 +145,15 @@
         </article>
         <div class="capstone-notes">
           <details>
-            <summary>
-              Collaboration & implementation changes
-              <span aria-hidden="true">+</span>
-            </summary>
+            <summary>Map networking &amp; ability work <span aria-hidden="true">+</span></summary>
             <div class="notes">
-              <p>
-                I created the initial networking for the minimap and pings;
-                another programmer later refined it in C++. My credit is for the
-                initial implementation.
-              </p>
-              <p>
-                Another programmer later reworked the player map UI, and a
-                teammate reworked Piercing Arrow after my initial
-                implementation. My Tank Charge VFX was later replaced by another
-                team member’s effect. Colored pings and pinging directly on the
-                map were attempted, then scrapped due to time constraints.
-              </p>
+              <p>I built the initial networked minimap and ping system, created player and enemy markers, and implemented the first version of Piercing Arrow.</p>
             </div>
           </details>
           <details>
-            <summary>
-              VFX contribution details
-              <span aria-hidden="true">+</span>
-            </summary>
+            <summary>Niagara VFX highlights <span aria-hidden="true">+</span></summary>
             <div class="notes">
-              <p>
-                My VFX work included War Banner, the Rage of the Gods aura,
-                Arrow, Impunity, Moonbeam, Nature’s Blessing, Mirror of Desire,
-                Kiss of Life, and Tank Charge, using Niagara systems and
-                materials.
-              </p>
-              <p>
-                Tank Charge’s effect was later replaced. My separate Multi-Shot
-                effect was not used; my Arrow VFX was reused instead. My ability programming contributions are listed above.
-              </p>
+              <p>I built Niagara effects and materials for abilities including War Banner, Rage of the Gods, Impunity, Moonbeam, and Kiss of Life. The team reused my Arrow VFX for Multi-Shot.</p>
             </div>
           </details>
         </div>
@@ -185,88 +161,25 @@
           <img id="capstone-image" alt="" loading="lazy" />
           <figcaption id="capstone-caption"></figcaption>
         </figure>
+        <section class="media-library project-showcase" id="game-projects" aria-labelledby="game-projects-title">
+          <div class="section-heading">
+            <h2 id="game-projects-title">Game projects</h2>
+          </div>
+          <div class="media-grid" id="featured-game-grid"></div>
+        </section>
+        <section class="qa-feature" id="runtime-terror" aria-labelledby="runtime-terror-title">
+          <div>
+            <p class="eyebrow">Independent game testing</p>
+            <h2 id="runtime-terror-title">Runtime Terror</h2>
+            <p>I tested ship customization in SLIMYSOLOS’s roguelite and found that unowned skins briefly showed the equipped skin. I reproduced the issue across ships and sent the developer steps, expected and actual results, and video evidence.</p>
+            <a class="button" href="https://store.steampowered.com/app/5004990">View on Steam <span aria-hidden="true">↗</span></a>
+          </div>
+        </section>
         <div class="coursework-heading" id="coursework">
-          <h3>Selected coursework & technical work</h3>
+          <h3>Coursework & technical labs</h3>
           <span class="eyebrow">Algonquin College</span>
         </div>
         <div class="project-grid">
-          <article class="project-card project-card-featured" id="mario-platformer">
-            <a class="project-image" href="#media-mario-platformer" aria-label="Open Mario-inspired platformer video">
-              <img src="assets/college-work/posters/mario-platformer.jpg" alt="The Unity platformer’s lava fortress" width="1920" height="1080" loading="lazy">
-              <span class="project-play" aria-hidden="true"></span>
-            </a>
-            <div class="card-top">
-              <span class="project-number">02</span>
-              <span class="eyebrow">Unity / Sep 2024–Jan 2025</span>
-            </div>
-            <h3>
-              Mario-inspired
-              <br />
-              platformer
-            </h3>
-            <p>
-              A lava-themed platforming level built as a final project. I
-              designed the level and implemented more than ten enemy and hazard
-              types, boss encounters, and interactive level systems.
-            </p>
-            <div class="tags">
-              <span>Unity</span>
-              <span>State machines</span>
-              <span>Level design</span>
-            </div>
-            <details>
-              <summary>
-                Project details
-                <span aria-hidden="true">+</span>
-              </summary>
-              <div class="notes">
-                <p>
-                  Enemies and hazards included Piranha Plants, Dry Bones,
-                  Podoboos, Roto Discs, and Thwomps. Interactive systems
-                  included toggleable coins, breakable blocks, hidden item
-                  boxes, and power-ups.
-                </p>
-              </div>
-            </details>
-          </article>
-          <article class="project-card project-card-featured" id="tower-defense">
-            <a class="project-image" href="#media-tower-defense" aria-label="Open Tower Defense video">
-              <img src="assets/college-work/posters/tower-defense.jpg" alt="Tower Defense level and HUD" width="1280" height="720" loading="lazy">
-              <span class="project-play" aria-hidden="true"></span>
-            </a>
-            <div class="card-top">
-              <span class="project-number">03</span>
-              <span class="eyebrow">C++ / Sep 2024–Jan 2025</span>
-            </div>
-            <h3>
-              Tower
-              <br />
-              defense
-            </h3>
-            <p>
-              A top-down tower defense built in C++ on a small OpenGL
-              framework. Players place towers and walls to shape enemy paths,
-              then survive five increasingly difficult waves.
-            </p>
-            <div class="tags">
-              <span>Pathfinding</span>
-              <span>ImGui</span>
-              <span>C++ / OpenGL</span>
-            </div>
-            <details>
-              <summary>
-                Project details
-                <span aria-hidden="true">+</span>
-              </summary>
-              <div class="notes">
-                <p>
-                  The project features three enemy types, a sell mechanic that
-                  recalculates paths, and an ImGui HUD. Edited gameplay footage
-                  is included in the media archive below.
-                </p>
-              </div>
-            </details>
-          </article>
           <article class="project-card" id="networking">
             <div class="card-top">
               <span class="project-number">04</span>

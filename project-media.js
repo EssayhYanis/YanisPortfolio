@@ -30,7 +30,7 @@ window.COLLEGE_MEDIA = [
     src: "assets/college-work/blood-and-lineage-minimap.jpg",
     alt: "Blood & Lineage gameplay with the minimap and player HUD visible",
     description:
-      "An official release screenshot showing the game’s minimap and HUD. I designed and implemented the original minimap, full map, ping system, and map UI before later team refinements.",
+      "An official release screenshot showing the game’s minimap and HUD. I built the original minimap, full map, pings, and map UI.",
     year: "2026",
   },
   {
@@ -45,32 +45,37 @@ window.COLLEGE_MEDIA = [
   },
   {
     title: "Mario-inspired platformer",
+    id: "media-mario-platformer",
+    previousId: "mario-platformer",
     course: "High Level Development I",
     type: "video",
     src: "assets/college-work/videos/mario-platformer.mp4",
     poster: "assets/college-work/posters/mario-platformer.jpg",
     description:
-      "A lava-themed Unity level with more than ten enemy and hazard types, boss encounters, toggleable coins, breakable blocks, hidden item boxes, and power-ups.",
+      "I designed and built a lava-themed Unity level with 10+ enemy and hazard types, including Dry Bones and Thwomps. I implemented boss encounters, toggleable coins, breakable blocks, hidden item boxes, and power-ups.",
     year: "2024-2025",
   },
   {
     title: "Tower Defense",
+    id: "media-tower-defense",
+    previousId: "tower-defense",
     course: "Game programming coursework",
     type: "video",
     src: "assets/college-work/videos/tower-defense.mp4",
     poster: "assets/college-work/posters/tower-defense.jpg",
     description:
-      "A C++ tower defense prototype with pathfinding, tower and wall placement, escalating waves, three enemy types, a sell mechanic, and an ImGui HUD.",
+      "I built a top-down C++ and OpenGL tower defense prototype with five waves, three enemy types, and an ImGui HUD. Placing or selling towers and walls recalculates enemy paths.",
     year: "2024–2025",
   },
   {
     title: "Survivors",
+    id: "media-survivors",
     course: "Game programming coursework",
     type: "video",
     src: "assets/college-work/videos/survivors.mp4",
     poster: "assets/college-work/posters/survivors.jpg",
     description:
-      "A top-down survival prototype demonstrating player control, enemy pressure, projectiles, and pickups.",
+      "A top-down survival prototype built in C++ and OpenGL, with player movement, enemy waves, projectiles, and pickups.",
   },
   {
     title: "Tic / Tac / Toe",

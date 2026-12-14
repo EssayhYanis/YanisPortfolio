@@ -190,6 +190,9 @@ A local two-player implementation with turn state, win detection, round reset, a
 A character-control prototype with sprite animation, reactive waypoints, and a smooth follow camera.|Prototype de contrôle de personnage avec animation de sprites, points de passage réactifs et caméra de suivi fluide.
 Portfolio navigation|Navigation du portfolio
 My story|Mon parcours
+Interests and availability|Intérêts et disponibilité
+Yanis Essayh holding his diploma folder at Algonquin College|Yanis Essayh tient sa pochette de diplôme au Collège Algonquin
+Graduation at Algonquin College|Remise des diplômes au Collège Algonquin
 Contact details|Coordonnées
 Blood & Lineage gameplay showing the minimap and HUD|Blood & Lineage en jeu : minicarte et interface
 The Unity platformer’s lava fortress|La forteresse de lave du jeu de plateforme Unity

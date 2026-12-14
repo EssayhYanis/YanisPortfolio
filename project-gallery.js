@@ -27,6 +27,8 @@
       const card = document.createElement("article");
       card.className = "media-card";
       if (item.title === "Survivors") card.id = "media-survivors";
+      if (item.src === "assets/college-work/videos/mario-platformer.mp4") card.id = "media-mario-platformer";
+      if (item.src === "assets/college-work/videos/tower-defense.mp4") card.id = "media-tower-defense";
 
       const frame = document.createElement("div");
       frame.className = "media-frame";
@@ -35,7 +37,7 @@
         const video = document.createElement("video");
         video.src = source;
         video.controls = true;
-        video.preload = "metadata";
+        video.preload = "none";
         video.playsInline = true;
         const poster = safeAsset(item.poster);
         if (poster) video.poster = poster;

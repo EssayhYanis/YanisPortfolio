@@ -31,6 +31,16 @@ Color theme|Palette de couleurs
 Ocean|Océan
 Copper|Cuivre
 Forest|Forêt
+Palette collections|Collections de palettes
+Classic|Classiques
+Cinematic|Cinéma
+Games|Jeux vidéo
+Project sections|Sections des projets
+Coursework|Travaux de cours
+Media archive|Galerie des projets
+Open Mario-inspired platformer video|Ouvrir la vidéo du jeu de plateforme inspiré de Mario
+Open Tower Defense video|Ouvrir la vidéo de Tower Defense
+Welcome to Noxus|Bienvenue à Noxus
 Rose|Rose
 Language|Langue
 About me|À propos de moi

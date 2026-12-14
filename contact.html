@@ -16,11 +16,11 @@
     />
     <link rel="stylesheet" href="styles.css?v=20261213" />
     <link rel="stylesheet" href="studio.css?v=9" />
-    <link rel="stylesheet" href="theme.css?v=5" />
-    <script src="translations.js?v=2" defer></script>
-    <script src="theme.js?v=3" defer></script>
+    <link rel="stylesheet" href="theme.css?v=12" />
+    <script src="translations.js?v=7" defer></script>
+    <script src="theme.js?v=6" defer></script>
     <script src="profile.js" defer></script>
-    <script src="site.js?v=20261213-4" defer></script>
+    <script src="site.js?v=20261213-6" defer></script>
   </head>
   <body data-page="Contact" id="top">
     <a class="skip" href="#main">Skip to content</a>
@@ -38,7 +38,7 @@
       </nav>
     </header>
     <main id="main">
-      <section class="wrap page-intro">
+      <section class="wrap page-intro contact-intro">
         <p class="eyebrow">Contact</p>
         <h1>
           Get in
@@ -50,14 +50,14 @@
         </p>
       </section>
       <section class="wrap contact contact-page" aria-label="Contact details">
-        <div>
+        <div class="contact-message">
           <h2>Interested in working together?</h2>
           <p>
             I’m looking for opportunities in gameplay programming and VFX. Email
             me to talk about a role or a project. You can also find me on
             LinkedIn and GitHub.
           </p>
-          <p>Based in Ottawa, Ontario, Canada.</p>
+          <p class="contact-location">Based in Ottawa, Ontario, Canada.</p>
         </div>
         <div class="contact-links" id="contact-links">
           <a href="mailto:essayhyanis@gmail.com">
@@ -93,13 +93,34 @@
       </div>
       <section aria-labelledby="palette-title">
         <h3 id="palette-title">Color theme</h3>
-        <div class="palette-options">
+        <div class="palette-groups" role="group" aria-label="Palette collections">
+          <button type="button" data-palette-group="classic" aria-pressed="true" aria-controls="palettes-classic">Classic</button>
+          <button type="button" data-palette-group="cinematic" aria-pressed="false" aria-controls="palettes-cinematic">Cinematic</button>
+          <button type="button" data-palette-group="games" aria-pressed="false" aria-controls="palettes-games">Games</button>
+        </div>
+        <div class="palette-options" id="palettes-classic" data-palette-panel="classic">
           <button type="button" data-palette="indigo" aria-pressed="true">Indigo</button>
           <button type="button" data-palette="ocean" aria-pressed="false">Ocean</button>
           <button type="button" data-palette="copper" aria-pressed="false">Copper</button>
           <button type="button" data-palette="forest" aria-pressed="false">Forest</button>
           <button type="button" data-palette="rose" aria-pressed="false">Rose</button>
           <button type="button" data-palette="graphite" aria-pressed="false">Graphite</button>
+        </div>
+        <div class="palette-options" id="palettes-cinematic" data-palette-panel="cinematic" hidden>
+          <button type="button" data-palette="oxblood" aria-pressed="false">Welcome to Noxus</button>
+          <button type="button" data-palette="midnight" aria-pressed="false">Halo</button>
+          <button type="button" data-palette="fallout" aria-pressed="false">Fallout</button>
+          <button type="button" data-palette="cuphead" aria-pressed="false">The Cuphead Show!</button>
+          <button type="button" data-palette="gilded" aria-pressed="false">Vinland Saga</button>
+          <button type="button" data-palette="edgerunners" aria-pressed="false">Cyberpunk: Edgerunners</button>
+        </div>
+        <div class="palette-options" id="palettes-games" data-palette-panel="games" hidden>
+          <button type="button" data-palette="silent-hill" aria-pressed="false">Silent Hill 2</button>
+          <button type="button" data-palette="wildwood" aria-pressed="false">Zelda: Breath of the Wild</button>
+          <button type="button" data-palette="hades-ii" aria-pressed="false">Hades II</button>
+          <button type="button" data-palette="monster-hunter" aria-pressed="false">Monster Hunter Wilds</button>
+          <button type="button" data-palette="devil-may-cry" aria-pressed="false">Devil May Cry 5</button>
+          <button type="button" data-palette="sonic-mania" aria-pressed="false">Sonic Mania</button>
         </div>
       </section>
       <section class="preferences-language" aria-labelledby="language-title">

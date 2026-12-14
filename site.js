@@ -67,19 +67,23 @@
     );
   }
   const capstone = profile.capstone || {};
-  const projectLinks = document.querySelector("#capstone-links");
-  for (const [key, label] of [
-    ["projectUrl", "View on Steam"],
-    ["videoUrl", "Watch gameplay"],
-  ]) {
-    const href = safeLink(capstone[key]);
-    if (href && projectLinks) {
+  function renderCapstoneLinks() {
+    const projectLinks = document.querySelector("#capstone-links");
+    if (!projectLinks) return;
+    const buttons = [
+      ["projectUrl", "View on Steam"],
+      ["videoUrl", "Watch gameplay"],
+    ].flatMap(([key, label]) => {
+      const href = safeLink(capstone[key]);
+      if (!href) return [];
       const link = makeLink(label, href);
       link.className = "button";
-      projectLinks.append(link);
-      projectLinks.hidden = false;
-    }
+      if (key === "projectUrl") link.classList.add("steam-button");
+      return [link];
+    });
+    if (buttons.length) projectLinks.replaceChildren(...buttons);
   }
+  renderCapstoneLinks();
   const imageUrl = safeLink(capstone.image, true);
   if (
     imageUrl &&
@@ -269,7 +273,7 @@
     if (!Array.isArray(window.COLLEGE_MEDIA))
       await loadScript("project-media.js?v=20261012-2");
     if (typeof window.renderCollegeGallery !== "function")
-      await loadScript("project-gallery.js?v=20261213");
+      await loadScript("project-gallery.js?v=20261213-2");
     window.renderCollegeGallery?.();
   };
 
@@ -284,20 +288,7 @@
         ...links.map(([label, href]) => makeLink(label, href)),
       );
 
-    const routedProjectLinks = document.querySelector("#capstone-links");
-    if (routedProjectLinks) {
-      for (const [key, label] of [
-        ["projectUrl", "View on Steam"],
-        ["videoUrl", "Watch gameplay"],
-      ]) {
-        const href = safeLink(capstone[key]);
-        if (!href) continue;
-        const link = makeLink(label, href);
-        link.className = "button";
-        routedProjectLinks.append(link);
-        routedProjectLinks.hidden = false;
-      }
-    }
+    renderCapstoneLinks();
 
     const routedCapstoneImage = document.querySelector("#capstone-image");
     if (routedCapstoneImage && imageUrl && capstone.imageAlt) {
@@ -385,7 +376,22 @@
   };
 
   let clickAudio;
+  let tapBuffer;
   let lastClickTime = -Infinity;
+
+  function makeTap(context) {
+    const buffer = context.createBuffer(1, Math.ceil(context.sampleRate * 0.044), context.sampleRate);
+    const samples = buffer.getChannelData(0);
+    let grain = 0;
+    for (let i = 0; i < samples.length; i++) {
+      const time = i / context.sampleRate;
+      grain = grain * 0.82 + (Math.random() * 2 - 1) * 0.18;
+      const envelope = Math.min(time / 0.0025, 1) * Math.exp(-time / 0.006);
+      const body = Math.sin(2 * Math.PI * 255 * time) * 0.28;
+      samples[i] = (grain * 0.72 + body) * envelope * 0.15;
+    }
+    return buffer;
+  }
 
   const playClick = async () => {
     const AudioContext = window.AudioContext || window.webkitAudioContext;
@@ -398,17 +404,11 @@
       if (now - lastClickTime < 0.08) return;
       lastClickTime = now;
 
-      const tone = clickAudio.createOscillator();
-      const volume = clickAudio.createGain();
-      tone.type = "sine";
-      tone.frequency.setValueAtTime(340, now);
-      tone.frequency.exponentialRampToValueAtTime(230, now + 0.07);
-      volume.gain.setValueAtTime(0.0001, now);
-      volume.gain.exponentialRampToValueAtTime(0.012, now + 0.006);
-      volume.gain.exponentialRampToValueAtTime(0.0001, now + 0.07);
-      tone.connect(volume).connect(clickAudio.destination);
-      tone.start(now);
-      tone.stop(now + 0.075);
+      tapBuffer ??= makeTap(clickAudio);
+      const tap = clickAudio.createBufferSource();
+      tap.buffer = tapBuffer;
+      tap.connect(clickAudio.destination);
+      tap.start(now);
     } catch {
       // The site still works if the browser cannot play the click.
     }
@@ -484,7 +484,9 @@
     }, { rootMargin: "0px 0px -40px 0px" });
 
     const sections = document.querySelectorAll(
-      ".studio-heading, .studio-stack, .studio-tile, .studio-contact > div",
+      ".studio-heading, .studio-stack, .studio-tile, .studio-contact > div, " +
+      ".projects-page .feature-title, .projects-page .feature-body, " +
+      ".projects-page .project-card, .projects-page .media-card, .contact-page .contact-message",
     );
     for (const section of sections) {
       if (!section.classList.contains("studio-arrived")) studioObserver.observe(section);

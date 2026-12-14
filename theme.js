@@ -3,6 +3,8 @@
   const panel = document.querySelector("#site-preferences");
   if (!panel) return;
   const options = [...panel.querySelectorAll("[data-palette]")];
+  const groups = [...panel.querySelectorAll("[data-palette-group]")];
+  const palettePanels = [...panel.querySelectorAll("[data-palette-panel]")];
   const languages = [...panel.querySelectorAll("[data-language]")];
   const languageKey = "portfolio-language";
   const originals = new WeakMap();
@@ -15,6 +17,8 @@
 
   try {
     saved = localStorage.getItem(key);
+    if (saved === "patina") saved = "fallout";
+    if (saved === "ivory") saved = "cuphead";
     if (localStorage.getItem(languageKey) === "fr") language = "fr";
   } catch {
     // The theme still works when browser storage is disabled.
@@ -23,8 +27,23 @@
   function applyTheme(theme) {
     document.body.dataset.theme = theme;
     for (const option of options) {
-      option.setAttribute("aria-pressed", String(option.dataset.palette === theme));
+      const selected = option.dataset.palette === theme;
+      option.setAttribute("aria-pressed", String(selected));
+      if (selected) showGroup(option.closest("[data-palette-panel]").dataset.palettePanel);
     }
+  }
+
+  function showGroup(group) {
+    for (const button of groups) {
+      button.setAttribute("aria-pressed", String(button.dataset.paletteGroup === group));
+    }
+    for (const section of palettePanels) {
+      section.hidden = section.dataset.palettePanel !== group;
+    }
+  }
+
+  for (const button of groups) {
+    button.addEventListener("click", () => showGroup(button.dataset.paletteGroup));
   }
 
   applyTheme(themes.has(saved) ? saved : "indigo");

@@ -16,13 +16,13 @@
     />
     <link rel="stylesheet" href="styles.css?v=20261213" />
     <link rel="stylesheet" href="studio.css?v=9" />
-    <link rel="stylesheet" href="theme.css?v=5" />
-    <script src="translations.js?v=2" defer></script>
-    <script src="theme.js?v=3" defer></script>
+    <link rel="stylesheet" href="theme.css?v=12" />
+    <script src="translations.js?v=7" defer></script>
+    <script src="theme.js?v=6" defer></script>
     <script src="profile.js" defer></script>
-    <script src="site.js?v=20261213-4" defer></script>
+    <script src="site.js?v=20261213-6" defer></script>
     <script src="project-media.js?v=20261012-2" defer></script>
-    <script src="project-gallery.js?v=20261213" defer></script>
+    <script src="project-gallery.js?v=20261213-2" defer></script>
   </head>
   <body data-page="Projects" id="top">
     <a class="skip" href="#main">Skip to content</a>
@@ -56,6 +56,11 @@
             technical projects.
           </p>
         </div>
+        <nav class="work-jumps" aria-label="Project sections">
+          <a href="#blood-and-lineage">Blood &amp; Lineage</a>
+          <a href="#coursework">Coursework</a>
+          <a href="#college-media">Media archive</a>
+        </nav>
         <article class="feature" id="blood-and-lineage">
           <div class="feature-title">
             <p class="eyebrow">Featured project / Team capstone</p>
@@ -71,12 +76,16 @@
               <span>Niagara</span>
             </div>
             <p class="feature-caption">My role / Gameplay Programmer & VFX</p>
+            <a class="project-image" href="assets/college-work/blood-and-lineage-minimap.jpg" aria-label="Open Blood & Lineage gameplay">
+              <img src="assets/college-work/blood-and-lineage-minimap.jpg" alt="Blood &amp; Lineage gameplay showing the minimap and HUD" width="1920" height="1080" fetchpriority="high">
+            </a>
             <p class="game-context">
               Developed by Almost a Dozen, an 11-person team at Algonquin
               College. Players choose a class and fight from Olympus to the
               Underworld in a world inspired by Greek mythology. Released on
               Steam in August 2026.
             </p>
+            <div id="capstone-links" class="actions"><a class="button" href="https://store.steampowered.com/app/4653740/Blood__Lineage/">View on Steam <span aria-hidden="true">↗</span></a></div>
           </div>
           <div class="feature-body">
             <p class="eyebrow">My contributions / Capstone II</p>
@@ -88,7 +97,7 @@
             </p>
             <div class="focus-list">
               <div>
-                <span>01</span>
+                <span class="contribution-icon" aria-hidden="true">⌖</span>
                 <div>
                   <h5>Minimap, full map & pings</h5>
                   <p>
@@ -99,7 +108,7 @@
                 </div>
               </div>
               <div>
-                <span>02</span>
+                <span class="contribution-icon" aria-hidden="true">↗</span>
                 <div>
                   <h5>Ability implementations</h5>
                   <p>
@@ -109,7 +118,7 @@
                 </div>
               </div>
               <div>
-                <span>03</span>
+                <span class="contribution-icon" aria-hidden="true">✧</span>
                 <div>
                   <h5>Niagara effects & materials</h5>
                   <p>
@@ -120,7 +129,7 @@
                 </div>
               </div>
               <div>
-                <span>04</span>
+                <span class="contribution-icon" aria-hidden="true">≡</span>
                 <div>
                   <h5>Project documentation</h5>
                   <p>
@@ -130,7 +139,6 @@
                 </div>
               </div>
             </div>
-            <div id="capstone-links" class="actions" hidden></div>
           </div>
         </article>
         <div class="capstone-notes">
@@ -177,12 +185,16 @@
           <img id="capstone-image" alt="" loading="lazy" />
           <figcaption id="capstone-caption"></figcaption>
         </figure>
-        <div class="coursework-heading">
+        <div class="coursework-heading" id="coursework">
           <h3>Selected coursework & technical work</h3>
           <span class="eyebrow">Algonquin College</span>
         </div>
         <div class="project-grid">
           <article class="project-card project-card-featured" id="mario-platformer">
+            <a class="project-image" href="#media-mario-platformer" aria-label="Open Mario-inspired platformer video">
+              <img src="assets/college-work/posters/mario-platformer.jpg" alt="The Unity platformer’s lava fortress" width="1920" height="1080" loading="lazy">
+              <span class="project-play" aria-hidden="true"></span>
+            </a>
             <div class="card-top">
               <span class="project-number">02</span>
               <span class="eyebrow">Unity / Sep 2024–Jan 2025</span>
@@ -218,6 +230,10 @@
             </details>
           </article>
           <article class="project-card project-card-featured" id="tower-defense">
+            <a class="project-image" href="#media-tower-defense" aria-label="Open Tower Defense video">
+              <img src="assets/college-work/posters/tower-defense.jpg" alt="Tower Defense level and HUD" width="1280" height="720" loading="lazy">
+              <span class="project-play" aria-hidden="true"></span>
+            </a>
             <div class="card-top">
               <span class="project-number">03</span>
               <span class="eyebrow">C++ / Sep 2024–Jan 2025</span>
@@ -441,13 +457,34 @@
       </div>
       <section aria-labelledby="palette-title">
         <h3 id="palette-title">Color theme</h3>
-        <div class="palette-options">
+        <div class="palette-groups" role="group" aria-label="Palette collections">
+          <button type="button" data-palette-group="classic" aria-pressed="true" aria-controls="palettes-classic">Classic</button>
+          <button type="button" data-palette-group="cinematic" aria-pressed="false" aria-controls="palettes-cinematic">Cinematic</button>
+          <button type="button" data-palette-group="games" aria-pressed="false" aria-controls="palettes-games">Games</button>
+        </div>
+        <div class="palette-options" id="palettes-classic" data-palette-panel="classic">
           <button type="button" data-palette="indigo" aria-pressed="true">Indigo</button>
           <button type="button" data-palette="ocean" aria-pressed="false">Ocean</button>
           <button type="button" data-palette="copper" aria-pressed="false">Copper</button>
           <button type="button" data-palette="forest" aria-pressed="false">Forest</button>
           <button type="button" data-palette="rose" aria-pressed="false">Rose</button>
           <button type="button" data-palette="graphite" aria-pressed="false">Graphite</button>
+        </div>
+        <div class="palette-options" id="palettes-cinematic" data-palette-panel="cinematic" hidden>
+          <button type="button" data-palette="oxblood" aria-pressed="false">Welcome to Noxus</button>
+          <button type="button" data-palette="midnight" aria-pressed="false">Halo</button>
+          <button type="button" data-palette="fallout" aria-pressed="false">Fallout</button>
+          <button type="button" data-palette="cuphead" aria-pressed="false">The Cuphead Show!</button>
+          <button type="button" data-palette="gilded" aria-pressed="false">Vinland Saga</button>
+          <button type="button" data-palette="edgerunners" aria-pressed="false">Cyberpunk: Edgerunners</button>
+        </div>
+        <div class="palette-options" id="palettes-games" data-palette-panel="games" hidden>
+          <button type="button" data-palette="silent-hill" aria-pressed="false">Silent Hill 2</button>
+          <button type="button" data-palette="wildwood" aria-pressed="false">Zelda: Breath of the Wild</button>
+          <button type="button" data-palette="hades-ii" aria-pressed="false">Hades II</button>
+          <button type="button" data-palette="monster-hunter" aria-pressed="false">Monster Hunter Wilds</button>
+          <button type="button" data-palette="devil-may-cry" aria-pressed="false">Devil May Cry 5</button>
+          <button type="button" data-palette="sonic-mania" aria-pressed="false">Sonic Mania</button>
         </div>
       </section>
       <section class="preferences-language" aria-labelledby="language-title">

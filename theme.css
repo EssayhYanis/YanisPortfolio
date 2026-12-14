@@ -102,6 +102,9 @@ body[data-page="About"] .page-intro { border-inline-start: 5px solid var(--accen
 body[data-page="About"] .personal-note { border-radius: 0 1.25rem 1.25rem 0; background: var(--panel); padding: 1.15rem; }
 body[data-page="Projects"] .feature { border-radius: 1.3rem .25rem 1.3rem .25rem; }
 body[data-page="Projects"] .media-card { border-radius: .85rem; }
+body:is([data-theme="sonic-mania"], [data-theme="wildwood"], [data-theme="silent-hill"], [data-theme="monster-hunter"], [data-theme="cuphead"]) #college-media :is(.media-card, .media-empty) {
+  background: var(--panel);
+}
 body[data-page="Contact"] .contact-page {
   background: linear-gradient(135deg, var(--theme-card), var(--panel));
   border: 1px solid var(--line);

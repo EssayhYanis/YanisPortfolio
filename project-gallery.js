@@ -26,6 +26,7 @@
 
       const card = document.createElement("article");
       card.className = "media-card";
+      if (item.title === "Survivors") card.id = "media-survivors";
 
       const frame = document.createElement("div");
       frame.className = "media-frame";

@@ -269,7 +269,7 @@
     if (!Array.isArray(window.COLLEGE_MEDIA))
       await loadScript("project-media.js?v=20261012-2");
     if (typeof window.renderCollegeGallery !== "function")
-      await loadScript("project-gallery.js?v=20261012-2");
+      await loadScript("project-gallery.js?v=20261213");
     window.renderCollegeGallery?.();
   };
 
@@ -368,6 +368,8 @@
       updateCurrentNavigation(destination);
       if (pushHistory) history.pushState({}, "", destination.href);
       await hydrateRoutedPage();
+      observeStudioSections();
+      updateScrollProgress();
 
       const target = destination.hash
         ? document.getElementById(decodeURIComponent(destination.hash.slice(1)))
@@ -441,4 +443,52 @@
   window.addEventListener("popstate", () => {
     navigateWithoutReload(location.href, false);
   });
+
+  const motionAllowed = matchMedia("(prefers-reduced-motion: no-preference)");
+  const progress = document.createElement("div");
+  progress.className = "studio-progress";
+  progress.setAttribute("aria-hidden", "true");
+  document.body.append(progress);
+
+  function updateScrollProgress() {
+    const scrollRange = document.documentElement.scrollHeight - window.innerHeight;
+    const fraction = scrollRange > 0 ? window.scrollY / scrollRange : 0;
+    progress.style.setProperty("--progress", Math.min(1, Math.max(0, fraction)));
+  }
+
+  let scrollFrame;
+  function queueScrollProgress() {
+    if (scrollFrame !== undefined) return;
+    scrollFrame = requestAnimationFrame(() => {
+      scrollFrame = undefined;
+      updateScrollProgress();
+    });
+  }
+  window.addEventListener("scroll", queueScrollProgress, { passive: true });
+  window.addEventListener("resize", queueScrollProgress, { passive: true });
+  window.addEventListener("load", updateScrollProgress);
+  updateScrollProgress();
+
+  let studioObserver;
+  function observeStudioSections() {
+    studioObserver?.disconnect();
+    if (!motionAllowed.matches || !("IntersectionObserver" in window)) return;
+
+    studioObserver = new IntersectionObserver((entries, observer) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add("studio-arrived");
+        observer.unobserve(entry.target);
+      }
+    }, { rootMargin: "0px 0px -40px 0px" });
+
+    const sections = document.querySelectorAll(
+      ".studio-heading, .studio-stack, .studio-tile, .studio-contact > div",
+    );
+    for (const section of sections) {
+      if (!section.classList.contains("studio-arrived")) studioObserver.observe(section);
+    }
+  }
+  observeStudioSections();
+  motionAllowed.addEventListener("change", observeStudioSections);
 })();

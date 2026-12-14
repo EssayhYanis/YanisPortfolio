@@ -216,9 +216,11 @@ I built a top-down C++ and OpenGL tower defense prototype with five waves, three
 A top-down survival prototype built in C++ and OpenGL, with player movement, enemy waves, projectiles, and pickups.|Prototype de survie en vue de dessus réalisé en C++ et OpenGL, avec déplacements, vagues d’ennemis, projectiles et objets à ramasser.
 I’m open to roles in gameplay programming, VFX, and game QA. Use the form below to get in touch about a role or project.|Je suis disponible pour des postes en programmation de jeu, effets visuels et assurance qualité. Utilisez le formulaire ci-dessous pour me parler d’un poste ou d’un projet.
 Write me a message|Écrivez-moi
-Open a draft in Gmail or copy your message to send from any webmail service.|Ouvrez un brouillon dans Gmail ou copiez votre message pour l’envoyer depuis la messagerie Web de votre choix.
+Send a message here and I’ll reply by email.|Envoyez-moi un message ici et je vous répondrai par courriel.
 Enable JavaScript to prepare a message here, or use the email address above.|Activez JavaScript pour préparer un message ici, ou utilisez l’adresse courriel ci-dessus.
 Name|Nom
-Open in Gmail|Ouvrir dans Gmail
+Send message|Envoyer le message
+Game projects & media|Projets de jeu et médias
+Game projects & media.|Projets de jeu et médias.
 Copy message|Copier le message
 `.trim().split("\n").map((entry) => entry.split("|")));

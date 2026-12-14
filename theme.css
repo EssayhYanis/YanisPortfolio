@@ -581,7 +581,6 @@ body[data-page="Contact"] .contact-page .contact-links a:hover {
 }
 .contact-page .contact-links a[href*="linkedin.com"]::before { content: "in" / ""; }
 .contact-page .contact-links a.resume-link::before { content: "▤" / ""; }
-.project-showcase .media-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
 .project-anchor { display: block; scroll-margin-top: 6rem; }
 .qa-feature,
 .contact-form-panel {

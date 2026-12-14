@@ -34,6 +34,8 @@
   const makeLink = (label, href) => {
     const link = document.createElement("a");
     link.href = href;
+    link.target = "_blank";
+    link.rel = "noopener";
     link.textContent = label;
     const arrow = document.createElement("span");
     arrow.textContent = "↗";
@@ -59,8 +61,6 @@
       const link = makeLink(label, href);
       if (key === "resume") {
         link.className = "resume-link";
-        link.target = "_blank";
-        link.rel = "noopener";
       }
       return link;
     }));
@@ -78,21 +78,37 @@
       const body = fields.get("message").trim();
       return `${body}\n\n${name}\n${email}`;
     };
-    form.addEventListener("submit", (event) => {
+    const sendButton = form.querySelector('button[type="submit"]');
+    const status = form.querySelector("[role=status]");
+    form.addEventListener("submit", async (event) => {
       event.preventDefault();
-      const draft = new URL("https://mail.google.com/mail/");
-      draft.search = new URLSearchParams({
-        view: "cm",
-        fs: "1",
-        to: profile.email || "essayhyanis@gmail.com",
-        su: "Portfolio inquiry",
-        body: message(),
-      });
-      window.open(draft.href, "_blank", "noopener");
+      if (sendButton.disabled) return;
+      const french = document.documentElement.lang === "fr";
+      const fields = new FormData(form);
+      sendButton.disabled = true;
+      status.textContent = french ? "Envoi en cours…" : "Sending…";
+      try {
+        const response = await fetch(form.action, {
+          method: "POST",
+          headers: { Accept: "application/json" },
+          body: fields,
+        });
+        const result = await response.json();
+        if (!response.ok || ![true, "true"].includes(result.success) || /activat|confirm your email/i.test(result.message || "")) {
+          throw new Error("Message delivery was not confirmed.");
+        }
+        form.reset();
+        status.textContent = french ? "Message envoyé." : "Message sent.";
+      } catch {
+        status.textContent = french
+          ? "L’envoi n’a pas été confirmé. Réessayez ou copiez votre message."
+          : "Delivery couldn’t be confirmed. Try again or copy your message.";
+      } finally {
+        sendButton.disabled = false;
+      }
     });
     form.querySelector("[data-copy-message]").addEventListener("click", async () => {
       if (!form.reportValidity()) return;
-      const status = form.querySelector("[role=status]");
       const french = document.documentElement.lang === "fr";
       try {
         await navigator.clipboard.writeText(message());
@@ -310,7 +326,7 @@
     if (!Array.isArray(window.COLLEGE_MEDIA))
       await loadScript("project-media.js?v=20261214");
     if (typeof window.renderCollegeGallery !== "function")
-      await loadScript("project-gallery.js?v=20261214");
+      await loadScript("project-gallery.js?v=20261214-2");
     window.renderCollegeGallery?.();
   };
 

@@ -3,7 +3,6 @@
 
   window.renderCollegeGallery = () => {
     const gallery = document.querySelector("#college-media-grid");
-    const featured = document.querySelector("#featured-game-grid");
     const emptyState = document.querySelector("#college-media-empty");
     const items = Array.isArray(window.COLLEGE_MEDIA)
       ? window.COLLEGE_MEDIA
@@ -20,7 +19,6 @@
         : null;
 
     const cards = [];
-    const featuredCards = [];
     for (const item of items) {
       const source = safeAsset(item.src);
       if (!source || !item.title || !["image", "video"].includes(item.type)) {
@@ -52,6 +50,8 @@
       } else {
         const link = document.createElement("a");
         link.href = source;
+        link.target = "_blank";
+        link.rel = "noopener";
         link.setAttribute("aria-label", `Open ${item.title}`);
         const image = document.createElement("img");
         image.src = source;
@@ -79,11 +79,10 @@
       }
 
       card.append(frame, copy);
-      (featured && item.id ? featuredCards : cards).push(card);
+      cards.push(card);
     }
 
     gallery.replaceChildren(...cards);
-    featured?.replaceChildren(...featuredCards);
     emptyState?.remove();
   };
 

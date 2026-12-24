@@ -1,11 +1,8 @@
 Object.assign(window.PORTFOLIO_FR, {
-  "Quality Assurance & IT Support": "Assurance qualité et soutien informatique",
   "Languages: French (Native), English (Advanced), Arabic (Native)": "Langues : français (langue maternelle), anglais (niveau avancé), arabe (langue maternelle)",
   "Technical skills": "Compétences techniques",
   "Software QA: Manual testing (functional, exploratory and regression), bug reporting and documentation.": "Assurance qualité logicielle : tests manuels (fonctionnels, exploratoires et de régression), signalement des anomalies et documentation.",
-  "IT support: Windows troubleshooting, laptop upgrades, Wi-Fi setup and customer service.": "Soutien informatique : dépannage sous Windows, mise à niveau d’ordinateurs portables, configuration Wi-Fi et service à la clientèle.",
   "Tools: Microsoft Office, Jira, Git, TortoiseGit, Visual Studio, Unreal Engine 5 and Unity.": "Outils : Microsoft Office, Jira, Git, TortoiseGit, Visual Studio, Unreal Engine 5 et Unity.",
-  "AI tools: Used ChatGPT, Claude and Gemini to help troubleshoot issues and draft documentation.": "Outils d’IA : utilisation de ChatGPT, Claude et Gemini pour aider au dépannage et à la rédaction de documentation.",
   "Quality assurance projects": "Projets d’assurance qualité",
   "Blood & Lineage · Gameplay Programmer": "Blood & Lineage · Programmeur de jeu",
   "September 2025 to April 2026": "Septembre 2025 à avril 2026",
@@ -17,11 +14,7 @@ Object.assign(window.PORTFOLIO_FR, {
   "Reported the issue to the developer with reproduction steps, expected versus actual results and a video showing the preview error.": "J’ai signalé le problème au développeur avec les étapes de reproduction, les résultats attendus et observés, et une vidéo du défaut d’aperçu.",
   "Portfolio Website · Cross-Browser Testing": "Site portfolio · Tests multinavigateurs",
   "Tested layout, music and sound effects in Chrome on a Windows PC and Safari on an iPhone.": "J’ai testé la mise en page, la musique et les effets sonores dans Chrome sur un PC Windows et dans Safari sur un iPhone.",
-  "IT projects & customer service": "Projets informatiques et service à la clientèle",
-  "Hardware & Network Troubleshooting · Personal Projects": "Dépannage matériel et réseau · Projets personnels",
-  "Installed a 1 TB SSD in a Windows laptop to expand local storage.": "J’ai installé un SSD de 1 To dans un ordinateur portable sous Windows pour augmenter sa capacité de stockage.",
-  "Configured a Wi-Fi access point to extend wireless coverage to another room at home.": "J’ai configuré un point d’accès Wi-Fi pour étendre la couverture à une autre pièce de la maison.",
-  "Investigated missed keystrokes by repeating the same inputs inside and outside a game. Confirmed that the 1 and 2 keys stopped registering while W was held down in both settings.": "J’ai reproduit les mêmes frappes dans un jeu et en dehors pour diagnostiquer des touches non détectées. Dans les deux cas, les touches 1 et 2 ne répondaient plus lorsque W était maintenue enfoncée.",
+  "Customer service experience": "Expérience en service à la clientèle",
   "Crew Member · McDonald’s, Ottawa, ON": "Équipier · McDonald’s, Ottawa (Ontario)",
   "April to June 2026": "Avril à juin 2026",
   "Answered customer questions, resolved routine order issues and escalated more complex concerns during busy shifts.": "Pendant les périodes achalandées, j’ai répondu aux questions des clients, réglé les problèmes de commande courants et transmis les cas plus complexes à un responsable.",
@@ -35,17 +28,16 @@ Object.assign(window.PORTFOLIO_FR, {
   "November 2026": "Novembre 2026",
   "Portfolio": "Portfolio",
   "Résumé": "CV",
-  "Ottawa, Ontario": "Ottawa, Ontario"
+  "Ottawa, Ontario": "Ottawa, Ontario",
+  "Manual QA & IT Support": "Tests manuels et soutien informatique",
+  "IT support: Windows troubleshooting and customer service.": "Soutien informatique : dépannage sous Windows et service à la clientèle."
 });
 
 Object.assign(window.PORTFOLIO_ES, {
-  "Quality Assurance & IT Support": "Aseguramiento de calidad y soporte informático",
   "Languages: French (Native), English (Advanced), Arabic (Native)": "Idiomas: francés (nativo), inglés (avanzado), árabe (nativo)",
   "Technical skills": "Competencias técnicas",
   "Software QA: Manual testing (functional, exploratory and regression), bug reporting and documentation.": "QA de software: pruebas manuales (funcionales, exploratorias y de regresión), notificación de errores y documentación.",
-  "IT support: Windows troubleshooting, laptop upgrades, Wi-Fi setup and customer service.": "Soporte informático: resolución de problemas en Windows, actualización de portátiles, configuración de Wi-Fi y atención al cliente.",
   "Tools: Microsoft Office, Jira, Git, TortoiseGit, Visual Studio, Unreal Engine 5 and Unity.": "Herramientas: Microsoft Office, Jira, Git, TortoiseGit, Visual Studio, Unreal Engine 5 y Unity.",
-  "AI tools: Used ChatGPT, Claude and Gemini to help troubleshoot issues and draft documentation.": "Herramientas de IA: usé ChatGPT, Claude y Gemini como apoyo para resolver problemas y redactar documentación.",
   "Quality assurance projects": "Proyectos de aseguramiento de calidad",
   "Blood & Lineage · Gameplay Programmer": "Blood & Lineage · Programador de jugabilidad",
   "September 2025 to April 2026": "De septiembre de 2025 a abril de 2026",
@@ -57,11 +49,7 @@ Object.assign(window.PORTFOLIO_ES, {
   "Reported the issue to the developer with reproduction steps, expected versus actual results and a video showing the preview error.": "Comuniqué el problema al desarrollador con los pasos para reproducirlo, los resultados esperados y observados y un vídeo del error de vista previa.",
   "Portfolio Website · Cross-Browser Testing": "Sitio web del portafolio · Pruebas entre navegadores",
   "Tested layout, music and sound effects in Chrome on a Windows PC and Safari on an iPhone.": "Probé el diseño, la música y los efectos de sonido en Chrome en un PC con Windows y en Safari en un iPhone.",
-  "IT projects & customer service": "Proyectos de TI y atención al cliente",
-  "Hardware & Network Troubleshooting · Personal Projects": "Diagnóstico de hardware y redes · Proyectos personales",
-  "Installed a 1 TB SSD in a Windows laptop to expand local storage.": "Instalé un SSD de 1 TB en un portátil con Windows para ampliar el almacenamiento local.",
-  "Configured a Wi-Fi access point to extend wireless coverage to another room at home.": "Configuré un punto de acceso Wi-Fi para ampliar la cobertura a otra habitación de la casa.",
-  "Investigated missed keystrokes by repeating the same inputs inside and outside a game. Confirmed that the 1 and 2 keys stopped registering while W was held down in both settings.": "Investigué pulsaciones no detectadas repitiendo las mismas entradas dentro y fuera de un juego. Confirmé que las teclas 1 y 2 dejaban de responder al mantener pulsada W en ambos casos.",
+  "Customer service experience": "Experiencia en atención al cliente",
   "Crew Member · McDonald’s, Ottawa, ON": "Miembro del equipo · McDonald’s, Ottawa, Ontario",
   "April to June 2026": "De abril a junio de 2026",
   "Answered customer questions, resolved routine order issues and escalated more complex concerns during busy shifts.": "Durante turnos de alta demanda, respondí preguntas, resolví problemas habituales de los pedidos y derivé los casos más complejos.",
@@ -75,17 +63,16 @@ Object.assign(window.PORTFOLIO_ES, {
   "November 2026": "Noviembre de 2026",
   "Portfolio": "Portafolio",
   "Résumé": "Currículum",
-  "Ottawa, Ontario": "Ottawa, Ontario"
+  "Ottawa, Ontario": "Ottawa, Ontario",
+  "Manual QA & IT Support": "QA manual y soporte informático",
+  "IT support: Windows troubleshooting and customer service.": "Soporte informático: resolución de problemas en Windows y atención al cliente."
 });
 
 Object.assign(window.PORTFOLIO_JA, {
-  "Quality Assurance & IT Support": "品質保証・ITサポート",
   "Languages: French (Native), English (Advanced), Arabic (Native)": "言語：フランス語（母語）、英語（上級）、アラビア語（母語）",
   "Technical skills": "技術スキル",
   "Software QA: Manual testing (functional, exploratory and regression), bug reporting and documentation.": "ソフトウェアQA：手動テスト（機能・探索的・回帰テスト）、不具合報告、文書化。",
-  "IT support: Windows troubleshooting, laptop upgrades, Wi-Fi setup and customer service.": "ITサポート：Windowsのトラブルシューティング、ノートPCのアップグレード、Wi-Fi設定、顧客対応。",
   "Tools: Microsoft Office, Jira, Git, TortoiseGit, Visual Studio, Unreal Engine 5 and Unity.": "ツール：Microsoft Office、Jira、Git、TortoiseGit、Visual Studio、Unreal Engine 5、Unity。",
-  "AI tools: Used ChatGPT, Claude and Gemini to help troubleshoot issues and draft documentation.": "AIツール：問題の調査と文書の下書きにChatGPT、Claude、Geminiを活用。",
   "Quality assurance projects": "QAプロジェクト",
   "Blood & Lineage · Gameplay Programmer": "Blood & Lineage・ゲームプレイプログラマー",
   "September 2025 to April 2026": "2025年9月〜2026年4月",
@@ -97,11 +84,7 @@ Object.assign(window.PORTFOLIO_JA, {
   "Reported the issue to the developer with reproduction steps, expected versus actual results and a video showing the preview error.": "再現手順、期待される結果と実際の結果、プレビューの不具合を示す動画を添えて開発者に報告しました。",
   "Portfolio Website · Cross-Browser Testing": "ポートフォリオサイト・クロスブラウザテスト",
   "Tested layout, music and sound effects in Chrome on a Windows PC and Safari on an iPhone.": "Windows PCのChromeとiPhoneのSafariで、レイアウト、音楽、効果音をテストしました。",
-  "IT projects & customer service": "ITプロジェクトと顧客対応",
-  "Hardware & Network Troubleshooting · Personal Projects": "ハードウェア・ネットワークのトラブルシューティング・個人プロジェクト",
-  "Installed a 1 TB SSD in a Windows laptop to expand local storage.": "WindowsノートPCに1 TBのSSDを取り付け、ストレージ容量を拡張しました。",
-  "Configured a Wi-Fi access point to extend wireless coverage to another room at home.": "Wi-Fiアクセスポイントを設定し、自宅の別の部屋まで無線のカバー範囲を広げました。",
-  "Investigated missed keystrokes by repeating the same inputs inside and outside a game. Confirmed that the 1 and 2 keys stopped registering while W was held down in both settings.": "ゲーム内外で同じキー操作を繰り返し、入力が認識されない問題を調べました。どちらでもWキーを押したままだと1キーと2キーが反応しないことを確認しました。",
+  "Customer service experience": "顧客対応の経験",
   "Crew Member · McDonald’s, Ottawa, ON": "クルー・McDonald’s（オンタリオ州オタワ）",
   "April to June 2026": "2026年4月〜6月",
   "Answered customer questions, resolved routine order issues and escalated more complex concerns during busy shifts.": "繁忙時にお客様の質問に答え、注文に関する一般的な問題を解決し、複雑な案件は上の担当者に引き継ぎました。",
@@ -115,17 +98,16 @@ Object.assign(window.PORTFOLIO_JA, {
   "November 2026": "2026年11月",
   "Portfolio": "ポートフォリオ",
   "Résumé": "履歴書",
-  "Ottawa, Ontario": "オンタリオ州オタワ"
+  "Ottawa, Ontario": "オンタリオ州オタワ",
+  "Manual QA & IT Support": "手動QA・ITサポート",
+  "IT support: Windows troubleshooting and customer service.": "ITサポート：Windowsのトラブルシューティング、顧客対応。"
 });
 
 Object.assign(window.PORTFOLIO_RU, {
-  "Quality Assurance & IT Support": "Обеспечение качества и ИТ-поддержка",
   "Languages: French (Native), English (Advanced), Arabic (Native)": "Языки: французский (родной), английский (продвинутый), арабский (родной)",
   "Technical skills": "Технические навыки",
   "Software QA: Manual testing (functional, exploratory and regression), bug reporting and documentation.": "Тестирование ПО: ручные функциональные, исследовательские и регрессионные тесты, отчёты об ошибках и документация.",
-  "IT support: Windows troubleshooting, laptop upgrades, Wi-Fi setup and customer service.": "ИТ-поддержка: устранение неполадок Windows, модернизация ноутбуков, настройка Wi-Fi и обслуживание клиентов.",
   "Tools: Microsoft Office, Jira, Git, TortoiseGit, Visual Studio, Unreal Engine 5 and Unity.": "Инструменты: Microsoft Office, Jira, Git, TortoiseGit, Visual Studio, Unreal Engine 5 и Unity.",
-  "AI tools: Used ChatGPT, Claude and Gemini to help troubleshoot issues and draft documentation.": "Инструменты ИИ: использовал ChatGPT, Claude и Gemini для помощи в устранении неполадок и подготовке черновиков документации.",
   "Quality assurance projects": "Проекты по тестированию",
   "Blood & Lineage · Gameplay Programmer": "Blood & Lineage · Программист игрового процесса",
   "September 2025 to April 2026": "Сентябрь 2025 – апрель 2026",
@@ -137,11 +119,7 @@ Object.assign(window.PORTFOLIO_RU, {
   "Reported the issue to the developer with reproduction steps, expected versus actual results and a video showing the preview error.": "Сообщил разработчику шаги воспроизведения, ожидаемый и фактический результаты и приложил видео ошибки предпросмотра.",
   "Portfolio Website · Cross-Browser Testing": "Сайт-портфолио · Кросс-браузерное тестирование",
   "Tested layout, music and sound effects in Chrome on a Windows PC and Safari on an iPhone.": "Проверил вёрстку, музыку и звуковые эффекты в Chrome на ПК с Windows и Safari на iPhone.",
-  "IT projects & customer service": "ИТ-проекты и обслуживание клиентов",
-  "Hardware & Network Troubleshooting · Personal Projects": "Диагностика оборудования и сети · Личные проекты",
-  "Installed a 1 TB SSD in a Windows laptop to expand local storage.": "Установил SSD на 1 ТБ в ноутбук с Windows, чтобы увеличить объём локального хранилища.",
-  "Configured a Wi-Fi access point to extend wireless coverage to another room at home.": "Настроил точку доступа Wi-Fi, чтобы расширить покрытие на другую комнату дома.",
-  "Investigated missed keystrokes by repeating the same inputs inside and outside a game. Confirmed that the 1 and 2 keys stopped registering while W was held down in both settings.": "Исследовал пропуски нажатий, повторяя одинаковые действия в игре и вне её. В обоих случаях клавиши 1 и 2 переставали срабатывать при удержании W.",
+  "Customer service experience": "Опыт обслуживания клиентов",
   "Crew Member · McDonald’s, Ottawa, ON": "Сотрудник ресторана · McDonald’s, Оттава, Онтарио",
   "April to June 2026": "Апрель – июнь 2026",
   "Answered customer questions, resolved routine order issues and escalated more complex concerns during busy shifts.": "Во время загруженных смен отвечал на вопросы клиентов, решал типовые проблемы с заказами и передавал более сложные случаи ответственным сотрудникам.",
@@ -155,17 +133,16 @@ Object.assign(window.PORTFOLIO_RU, {
   "November 2026": "Ноябрь 2026",
   "Portfolio": "Портфолио",
   "Résumé": "Резюме",
-  "Ottawa, Ontario": "Оттава, Онтарио"
+  "Ottawa, Ontario": "Оттава, Онтарио",
+  "Manual QA & IT Support": "Ручное тестирование и ИТ-поддержка",
+  "IT support: Windows troubleshooting and customer service.": "ИТ-поддержка: устранение неполадок Windows и обслуживание клиентов."
 });
 
 Object.assign(window.PORTFOLIO_AR, {
-  "Quality Assurance & IT Support": "ضمان الجودة والدعم التقني",
   "Languages: French (Native), English (Advanced), Arabic (Native)": "اللغات: الفرنسية (اللغة الأم)، الإنجليزية (متقدم)، العربية (اللغة الأم)",
   "Technical skills": "المهارات التقنية",
   "Software QA: Manual testing (functional, exploratory and regression), bug reporting and documentation.": "ضمان جودة البرمجيات: الاختبارات اليدوية (الوظيفية والاستكشافية واختبارات الانحدار)، والإبلاغ عن الأخطاء والتوثيق.",
-  "IT support: Windows troubleshooting, laptop upgrades, Wi-Fi setup and customer service.": "الدعم التقني: استكشاف أعطال Windows وإصلاحها، وترقية الحواسيب المحمولة، وإعداد Wi-Fi، وخدمة العملاء.",
   "Tools: Microsoft Office, Jira, Git, TortoiseGit, Visual Studio, Unreal Engine 5 and Unity.": "الأدوات: Microsoft Office وJira وGit وTortoiseGit وVisual Studio وUnreal Engine 5 وUnity.",
-  "AI tools: Used ChatGPT, Claude and Gemini to help troubleshoot issues and draft documentation.": "أدوات الذكاء الاصطناعي: استخدمت ChatGPT وClaude وGemini للمساعدة في استكشاف المشكلات وإعداد مسودات الوثائق.",
   "Quality assurance projects": "مشاريع ضمان الجودة",
   "Blood & Lineage · Gameplay Programmer": "Blood & Lineage · مبرمج أسلوب اللعب",
   "September 2025 to April 2026": "سبتمبر 2025 إلى أبريل 2026",
@@ -177,11 +154,7 @@ Object.assign(window.PORTFOLIO_AR, {
   "Reported the issue to the developer with reproduction steps, expected versus actual results and a video showing the preview error.": "أبلغت المطوّر بالمشكلة وأرفقت خطوات إعادة إنتاجها والنتائج المتوقعة والفعلية وفيديو يوضح خلل المعاينة.",
   "Portfolio Website · Cross-Browser Testing": "موقع معرض الأعمال · اختبار عبر متصفحات مختلفة",
   "Tested layout, music and sound effects in Chrome on a Windows PC and Safari on an iPhone.": "اختبرت التخطيط والموسيقى والمؤثرات الصوتية في Chrome على حاسوب يعمل بنظام Windows وفي Safari على iPhone.",
-  "IT projects & customer service": "مشاريع تقنية المعلومات وخدمة العملاء",
-  "Hardware & Network Troubleshooting · Personal Projects": "استكشاف أعطال الأجهزة والشبكات · مشاريع شخصية",
-  "Installed a 1 TB SSD in a Windows laptop to expand local storage.": "ركّبت قرص SSD بسعة 1 تيرابايت في حاسوب محمول يعمل بنظام Windows لتوسيع مساحة التخزين المحلية.",
-  "Configured a Wi-Fi access point to extend wireless coverage to another room at home.": "هيّأت نقطة وصول Wi-Fi لتوسيع التغطية اللاسلكية إلى غرفة أخرى في المنزل.",
-  "Investigated missed keystrokes by repeating the same inputs inside and outside a game. Confirmed that the 1 and 2 keys stopped registering while W was held down in both settings.": "حقّقت في عدم تسجيل ضغطات المفاتيح بتكرار الإدخالات نفسها داخل لعبة وخارجها. وأكّدت أن المفتاحين 1 و2 لا يستجيبان عند الضغط المستمر على W في الحالتين.",
+  "Customer service experience": "الخبرة في خدمة العملاء",
   "Crew Member · McDonald’s, Ottawa, ON": "عضو فريق · McDonald’s، أوتاوا، أونتاريو",
   "April to June 2026": "أبريل إلى يونيو 2026",
   "Answered customer questions, resolved routine order issues and escalated more complex concerns during busy shifts.": "أجبت عن أسئلة العملاء، وحللت مشكلات الطلبات المعتادة، وأحلت الحالات الأكثر تعقيداً إلى المسؤولين خلال فترات الازدحام.",
@@ -195,5 +168,7 @@ Object.assign(window.PORTFOLIO_AR, {
   "November 2026": "نوفمبر 2026",
   "Portfolio": "معرض الأعمال",
   "Résumé": "السيرة الذاتية",
-  "Ottawa, Ontario": "أوتاوا، أونتاريو"
+  "Ottawa, Ontario": "أوتاوا، أونتاريو",
+  "Manual QA & IT Support": "الاختبار اليدوي والدعم التقني",
+  "IT support: Windows troubleshooting and customer service.": "الدعم التقني: استكشاف أعطال Windows وإصلاحها، وخدمة العملاء."
 });

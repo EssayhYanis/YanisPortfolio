@@ -436,9 +436,6 @@ body[data-page="About"] .story p { margin-bottom: 1.45rem; }
 .about-graduation figcaption { margin-top: .7rem; color: var(--muted); font-size: .875rem; }
 
 .about-notes {
-  display: grid;
-  grid-template-columns: 1.25fr 1fr;
-  gap: 1rem;
   margin-bottom: clamp(2.25rem, 6vw, 4.5rem);
 }
 body[data-page="About"] .about-notes .personal-note,
@@ -652,6 +649,6 @@ body[data-page="Contact"] .contact-page .contact-links a:hover {
 }
 
 @media (max-width: 700px) {
-  body[data-page="About"] .story-layout, .about-notes { grid-template-columns: 1fr; }
+  body[data-page="About"] .story-layout { grid-template-columns: 1fr; }
   .about-graduation { max-width: 17rem; }
 }

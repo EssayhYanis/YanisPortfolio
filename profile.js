@@ -3,7 +3,7 @@
 window.PORTFOLIO = {
   name: "Yanis Essayh",
   email: "essayhyanis@gmail.com",
-  resume: "resume.html?v=20261214",
+  resume: "resume.html?v=manual-qa",
   github: "https://github.com/EssayhYanis",
   linkedin: "https://www.linkedin.com/in/yanisessayh/",
   youtube: "",

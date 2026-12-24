@@ -966,3 +966,33 @@ window.PORTFOLIO_ES["Open Blood & Lineage cover art"] = "Abrir la portada de Blo
 window.PORTFOLIO_JA["Open Blood & Lineage cover art"] = "Blood & Lineageのカバー画像を開く";
 window.PORTFOLIO_RU["Open Blood & Lineage cover art"] = "Открыть обложку Blood & Lineage";
 window.PORTFOLIO_AR["Open Blood & Lineage cover art"] = "فتح غلاف Blood & Lineage";
+
+Object.assign(window.PORTFOLIO_ES, {
+  "I grew up in Morocco playing games like Zelda and Mario Kart. In 2023, I moved to Canada to study game development at Algonquin College. For our capstone, Blood & Lineage, I built and tested the minimap, full-screen map, and multiplayer pings. I also worked on abilities and visual effects.": "Crecí en Marruecos jugando a títulos como Zelda y Mario Kart. En 2023 me mudé a Canadá para estudiar desarrollo de videojuegos en Algonquin College. Para nuestro proyecto final, Blood & Lineage, desarrollé y probé el minimapa, el mapa a pantalla completa y los marcadores multijugador. También trabajé en habilidades y efectos visuales.",
+  "The Legend of Zelda and Dark Souls got me interested in Japanese games. Hunter × Hunter did the same for anime.": "The Legend of Zelda y Dark Souls despertaron mi interés por los videojuegos japoneses. Con el anime me pasó lo mismo con Hunter × Hunter."
+});
+Object.assign(window.PORTFOLIO_JA, {
+  "I grew up in Morocco playing games like Zelda and Mario Kart. In 2023, I moved to Canada to study game development at Algonquin College. For our capstone, Blood & Lineage, I built and tested the minimap, full-screen map, and multiplayer pings. I also worked on abilities and visual effects.": "モロッコで育ち、ゼルダやマリオカートなどを遊んできました。2023年にカナダへ移り、アルゴンキン・カレッジでゲーム開発を学びました。チームで制作した卒業作品『Blood & Lineage』では、ミニマップ、全画面マップ、マルチプレイヤー用のピン機能を実装・テストしました。アビリティやVFXにも携わりました。",
+  "The Legend of Zelda and Dark Souls got me interested in Japanese games. Hunter × Hunter did the same for anime.": "『ゼルダの伝説』と『DARK SOULS』をきっかけに日本のゲームが好きになりました。アニメに興味を持ったきっかけは『HUNTER×HUNTER』です。"
+});
+Object.assign(window.PORTFOLIO_RU, {
+  "I grew up in Morocco playing games like Zelda and Mario Kart. In 2023, I moved to Canada to study game development at Algonquin College. For our capstone, Blood & Lineage, I built and tested the minimap, full-screen map, and multiplayer pings. I also worked on abilities and visual effects.": "Я вырос в Марокко и играл в Zelda и Mario Kart. В 2023 году переехал в Канаду, чтобы изучать разработку игр в Algonquin College. Для нашего выпускного проекта Blood & Lineage я разработал и протестировал мини-карту, полноэкранную карту и сетевые метки. Также работал над способностями и визуальными эффектами.",
+  "The Legend of Zelda and Dark Souls got me interested in Japanese games. Hunter × Hunter did the same for anime.": "Благодаря The Legend of Zelda и Dark Souls я заинтересовался японскими играми. А интерес к аниме начался с Hunter × Hunter."
+});
+Object.assign(window.PORTFOLIO_AR, {
+  "I grew up in Morocco playing games like Zelda and Mario Kart. In 2023, I moved to Canada to study game development at Algonquin College. For our capstone, Blood & Lineage, I built and tested the minimap, full-screen map, and multiplayer pings. I also worked on abilities and visual effects.": "نشأت في المغرب وأنا ألعب ألعاباً مثل Zelda وMario Kart. انتقلت إلى كندا عام 2023 لدراسة تطوير الألعاب في كلية ألغونكوين. في مشروع تخرّجنا Blood & Lineage، طوّرت واختبرت الخريطة المصغّرة والخريطة بملء الشاشة وعلامات اللعب الجماعي. وعملت أيضاً على القدرات والمؤثرات البصرية.",
+  "The Legend of Zelda and Dark Souls got me interested in Japanese games. Hunter × Hunter did the same for anime.": "أثارت The Legend of Zelda وDark Souls اهتمامي بالألعاب اليابانية. وكان Hunter × Hunter بداية اهتمامي بالأنمي."
+});
+
+Object.assign(window.PORTFOLIO_ES, {
+  "Outside game development, I like working on PCs and home networks. I’ve upgraded a Windows laptop’s storage and set up a Wi-Fi access point to extend coverage at home.": "Fuera del desarrollo de videojuegos, me gusta trabajar con ordenadores y redes domésticas. Amplié el almacenamiento de un portátil con Windows y configuré un punto de acceso Wi-Fi para mejorar la cobertura en casa."
+});
+Object.assign(window.PORTFOLIO_JA, {
+  "Outside game development, I like working on PCs and home networks. I’ve upgraded a Windows laptop’s storage and set up a Wi-Fi access point to extend coverage at home.": "ゲーム開発以外では、PCや自宅のネットワークをいじるのが好きです。WindowsノートPCのストレージを増設したり、自宅のWi-Fiが届く範囲を広げるためにアクセスポイントを設定したりしました。"
+});
+Object.assign(window.PORTFOLIO_RU, {
+  "Outside game development, I like working on PCs and home networks. I’ve upgraded a Windows laptop’s storage and set up a Wi-Fi access point to extend coverage at home.": "Вне разработки игр мне нравится заниматься компьютерами и домашними сетями. Я увеличил объём хранилища на ноутбуке с Windows и настроил точку доступа Wi-Fi, чтобы расширить покрытие дома."
+});
+Object.assign(window.PORTFOLIO_AR, {
+  "Outside game development, I like working on PCs and home networks. I’ve upgraded a Windows laptop’s storage and set up a Wi-Fi access point to extend coverage at home.": "خارج مجال تطوير الألعاب، أحب العمل على الحواسيب والشبكات المنزلية. زدت مساحة التخزين في حاسوب محمول يعمل بنظام Windows وأعددت نقطة وصول Wi-Fi لتوسيع التغطية في المنزل."
+});
